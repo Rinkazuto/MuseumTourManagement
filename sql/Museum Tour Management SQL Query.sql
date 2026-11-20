@@ -30,7 +30,7 @@ CREATE TABLE Exhibit(
 
 -- Tour: one guided tour at a set date and time
 CREATE TABLE Tour(
-	TourId INT PRIMARY KEY,		-- unique ID for each tour
+	TourId INT IDENTITY(1,1) PRIMARY KEY,		-- unique ID for each tour, created automatically (for example:1, 2, 3...)
 	Title VARCHAR(100) NOT NULL,
 	Theme VARCHAR(50),			-- what the tour is about
 	StartTime DATETIME NOT NULL,-- tour date and time
@@ -46,7 +46,7 @@ CREATE TABLE Tour(
 
 -- Booking: one visitor's booking for a tour
 CREATE TABLE Booking(
-	BookingId INT PRIMARY KEY,		-- unique ID for each booking
+	BookingId INT IDENTITY(1,1) PRIMARY KEY,		-- unique ID for each booking, created automatically (for example:1, 2, 3...)
 	TourId INT NOT NULL FOREIGN KEY REFERENCES Tour(TourId), -- tour being booked
 	VisitorName VARCHAR(100) NOT NULL,		
 	VisitorEmail VARCHAR(100),		-- for the booking confirmation
