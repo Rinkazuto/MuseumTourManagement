@@ -6,6 +6,9 @@
 
 -- Run ONCE, after Museum_Tour_Management_SQL_Query.sql,
 -- on empty tables.
+-- If a run fails partway, IDENTITY numbers are not given back, so run
+-- Update_Add_Identity.sql first (it recreates Tour, Booking and TourStop,
+-- so IDs restart at 1), then run this script again.
 
 USE Museum_Tour_Management;
 GO
@@ -143,24 +146,24 @@ INSERT INTO Tour (Title, Theme, StartTime, DurationMinutes, Language, StepFree, 
 
 -- Booking: BookingId is IDENTITY, so it is LEFT OUT here.
 -- Ticket prices (same rates as TourManager): adult = tour price,
--- child 50% off, student 25% off, senior 25% off. TotalPrice = sum of all the tickets.
+-- child 50% off, student 20% off, senior 30% off. TotalPrice = sum of all the tickets.
 -- For each tour, the places in its Confirmed bookings add up to
 -- that tour's BookedCount. The Cancelled booking does not count.
 -- Booking 8 is on the cancelled tour 5: the visitor must be told.
 INSERT INTO Booking (TourId, VisitorName, VisitorEmail, Adults, Children, Students, Seniors, TotalPrice, BookedAt, Status) VALUES
 (1, 'Emma Clarke', 'emma.clarke@example.com', 2, 2, 0, 0, 45.00, '2026-11-02T09:15:00', 'Confirmed'),   -- booking 1
-(1, 'Daniel Wright', 'daniel.wright@example.com', 1, 0, 1, 0, 26.25, '2026-11-04T14:40:00', 'Confirmed'),   -- booking 2
+(1, 'Daniel Wright', 'daniel.wright@example.com', 1, 0, 1, 0, 27.00, '2026-11-04T14:40:00', 'Confirmed'),   -- booking 2
 (1, 'Ravi Patel', 'ravi.patel@example.com', 2, 10, 0, 0, 105.00, '2026-11-06T11:05:00', 'Confirmed'),   -- booking 3
-(1, 'Margaret Hill', 'margaret.hill@example.com', 0, 0, 0, 2, 22.50, '2026-11-08T16:20:00', 'Confirmed'),   -- booking 4
+(1, 'Margaret Hill', 'margaret.hill@example.com', 0, 0, 0, 2, 21.00, '2026-11-08T16:20:00', 'Confirmed'),   -- booking 4
 (2, 'Sophie Laurent', 'sophie.laurent@example.com', 2, 2, 0, 0, 36.00, '2026-11-04T10:30:00', 'Confirmed'),   -- booking 5
-(2, 'Tom Becker', 'tom.becker@example.com', 0, 0, 2, 0, 18.00, '2026-11-10T13:00:00', 'Confirmed'),   -- booking 6
-(3, 'Luca Romano', 'luca.romano@example.com', 2, 1, 0, 1, 48.75, '2026-11-06T18:45:00', 'Confirmed'),   -- booking 7
+(2, 'Tom Becker', 'tom.becker@example.com', 0, 0, 2, 0, 19.20, '2026-11-10T13:00:00', 'Confirmed'),   -- booking 6
+(3, 'Luca Romano', 'luca.romano@example.com', 2, 1, 0, 1, 48.00, '2026-11-06T18:45:00', 'Confirmed'),   -- booking 7
 (5, 'Hannah Moore', 'hannah.moore@example.com', 1, 0, 1, 1, 25.00, '2026-11-02T12:10:00', 'Confirmed'),   -- booking 8
 (6, 'Chen Wei', 'chen.wei@example.com', 2, 2, 0, 0, 60.00, '2026-11-08T09:50:00', 'Confirmed'),   -- booking 9
-(6, 'Priya Nair', 'priya.nair@example.com', 1, 0, 3, 0, 65.00, '2026-11-10T15:35:00', 'Confirmed'),   -- booking 10
-(6, 'George Evans', 'george.evans@example.com', 0, 0, 0, 4, 60.00, '2026-11-12T10:00:00', 'Confirmed'),   -- booking 11
+(6, 'Priya Nair', 'priya.nair@example.com', 1, 0, 3, 0, 68.00, '2026-11-10T15:35:00', 'Confirmed'),   -- booking 10
+(6, 'George Evans', 'george.evans@example.com', 0, 0, 0, 4, 56.00, '2026-11-12T10:00:00', 'Confirmed'),   -- booking 11
 (6, 'Olivia Brown', 'olivia.brown@example.com', 2, 0, 0, 0, 40.00, '2026-11-04T17:25:00', 'Cancelled'),   -- booking 12
-(7, 'Isabelle Dupont', 'isabelle.dupont@example.com', 2, 0, 0, 1, 41.25, '2026-11-12T11:40:00', 'Confirmed'),   -- booking 13
+(7, 'Isabelle Dupont', 'isabelle.dupont@example.com', 2, 0, 0, 1, 40.50, '2026-11-12T11:40:00', 'Confirmed'),   -- booking 13
 (7, 'Kwame Asante', 'kwame.asante@example.com', 1, 1, 0, 0, 22.50, '2026-11-13T14:15:00', 'Confirmed');   -- booking 14
 
 
