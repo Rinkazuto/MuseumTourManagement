@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MuseumTourManagement.Core/MuseumTourManagement.Core.csproj" />
+  <Project Path="MuseumTourManagement.Tests/MuseumTourManagement.Tests.csproj" />
+  <Project Path="MuseumTourManagement/MuseumTourManagement.csproj" />
+</Solution>
