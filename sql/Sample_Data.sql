@@ -6,9 +6,9 @@
 
 -- Run ONCE, after Museum_Tour_Management_SQL_Query.sql,
 -- on empty tables.
--- If a run fails partway, IDENTITY numbers are not given back, so run
--- Update_Add_Identity.sql first (it recreates Tour, Booking and TourStop,
--- so IDs restart at 1), then run this script again.
+-- If a run fails partway, IDENTITY numbers are not given back, so delete
+-- the database and run the scripts again in order: the main script,
+-- then this one, then Stored_Procedures.sql.
 
 USE Museum_Tour_Management;
 GO
@@ -25,13 +25,17 @@ BEGIN TRANSACTION;
 -- then Booking (needs Tour) and TourStop (needs Tour and Exhibit).
 
 
--- Guide: 4 guides. IDs are typed in (no IDENTITY on GuideId).
+-- Guide: 4 guides. GuideId is IDENTITY, but the sample IDs are kept fixed
+-- (1 to 4) because tours and tests point at them. IDENTITY_INSERT ON lets
+-- us type the IDs; it is switched OFF again straight after.
 -- Guide 4 speaks no English (test case: should not lead an English tour).
+SET IDENTITY_INSERT Guide ON;
 INSERT INTO Guide (GuideId, GuideName, GuideLanguages, Phone) VALUES
 (1, 'Giulia Ferrari', 'English, Italian', '07700 900101'),
 (2, 'Lucas Martin', 'English, French', '07700 900102'),
 (3, 'Amara Okoye', 'English', '07700 900103'),
 (4, 'Marco Bianchi', 'Italian, French', '07700 900104');
+SET IDENTITY_INSERT Guide OFF;
 
 -- Exhibit: 42 exhibits. The museum shows reproductions,
 -- facsimiles and models; each description says where the original is.
@@ -41,6 +45,9 @@ INSERT INTO Guide (GuideId, GuideName, GuideLanguages, Phone) VALUES
 -- Test cases: exhibit 6 is NOT on display (OnDisplay = 0) and is in no tour;
 -- 11 is the only Artifact and 14 the only Sculpture.
 -- An apostrophe inside text is written twice, e.g. 'Ginevra de'' Benci'.
+-- ExhibitId is IDENTITY: the IDs 1 to 42 are kept fixed the same way.
+-- Only one table can have IDENTITY_INSERT ON at a time, so Guide is OFF first.
+SET IDENTITY_INSERT Exhibit ON;
 INSERT INTO Exhibit (ExhibitId, ExhibitName, Type, ArtistOrMaker, Period, Origin, Theme, Room, Description, OnDisplay) VALUES
 (1, 'Mona Lisa (reproduction)', 'Painting', 'Leonardo da Vinci', 'c.1503', 'Italy', 'Portraiture', 'Painting Hall',
  'Portrait begun around 1503, thought to show Lisa Gherardini, the wife of a Florentine merchant. Leonardo kept working on it for years and never handed it over. Today about 20,000 people a day queue to see it. Original: Louvre, Paris.', 1),
@@ -126,6 +133,7 @@ INSERT INTO Exhibit (ExhibitId, ExhibitName, Type, ArtistOrMaker, Period, Origin
  'The Virgin Mary watches the infant Jesus reach towards a yarnwinder, which resembles a cross and symbolises his future suffering and crucifixion.', 1),
 (42, 'Madonna of the Yarnwinder, Lansdowne (reproduction)', 'Painting', 'Leonardo da Vinci (attributed), with possible workshop assistance', '1501 to 1507', 'Probably Florence or Milan, Italy', 'Religious Art', 'Chapel Gallery',
  'The Virgin Mary and infant Jesus are shown beside a yarnwinder, which resembles a cross and foreshadows Jesus''s future crucifixion.', 1);
+SET IDENTITY_INSERT Exhibit OFF;
 
 
 -- Tour: 7 tours. TourId is IDENTITY, so it is LEFT OUT here:
