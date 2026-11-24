@@ -8,24 +8,24 @@ GO
 
 -- Guide: the staff member who leads a tour
 CREATE TABLE Guide(
-	GuideId INT PRIMARY KEY,		  -- unique ID for each guide
-	GuideName VARCHAR(100) NOT NULL,  -- guide's full name
-	GuideLanguages VARCHAR(100),      -- languages spoken
-	Phone VARCHAR(30)				  -- guide's contact number
+	GuideId INT IDENTITY(1,1) PRIMARY KEY, -- unique ID for each guide
+	GuideName VARCHAR(100) NOT NULL,       -- guide's full name
+	GuideLanguages VARCHAR(100),           -- languages spoken
+	Phone VARCHAR(30)				       -- guide's contact number
 );
 
 -- Exhibit: one painting, artifact or sculpture in the museum
 CREATE TABLE Exhibit(
-	ExhibitId INT PRIMARY KEY,			-- unique ID for each exhibit
-	ExhibitName VARCHAR(100) NOT NULL,  -- exhibit's name
-	Type VARCHAR(30),					-- Painting, Artifact, Sculpture or Other
-	ArtistOrMaker VARCHAR(100),			-- who made it
-	Period VARCHAR(50),					-- when it was made
-	Origin VARCHAR(50),					-- where it comes from
-	Theme VARCHAR(50),					-- for example: "Ancient Egypt"
-	Room VARCHAR(20),					-- where it is in the museum
-	Description VARCHAR(600),           -- short text shown to visitors
-	OnDisplay BIT						-- boolean (1 = can be seen now, 0 = in storage)
+	ExhibitId INT IDENTITY(1,1) PRIMARY KEY, -- unique ID for each exhibit
+	ExhibitName VARCHAR(100) NOT NULL,       -- exhibit's name
+	Type VARCHAR(30),					     -- Painting, Artifact, Sculpture or Other
+	ArtistOrMaker VARCHAR(100),			     -- who made it
+	Period VARCHAR(50),					     -- when it was made
+	Origin VARCHAR(50),					     -- where it comes from
+	Theme VARCHAR(50),					     -- for example: "Ancient Egypt"
+	Room VARCHAR(20),					     -- where it is in the museum
+	Description VARCHAR(600),                -- short text shown to visitors
+	OnDisplay BIT						     -- boolean (1 = can be seen now, 0 = in storage)
 );
 
 -- Tour: one guided tour at a set date and time
