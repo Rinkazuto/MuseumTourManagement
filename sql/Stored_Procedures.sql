@@ -3,6 +3,7 @@ GO
 
 -- Stored procedures for Museum_Tour_Management
 
+-- Stored procedures for Tour table
 -- Stored Procedure GetTours returns every tour (used by TourData.GetTours)
 CREATE OR ALTER PROCEDURE GetTours
 AS
@@ -81,5 +82,95 @@ CREATE OR ALTER PROCEDURE DeleteTour
 AS
 BEGIN
 	DELETE FROM Tour WHERE TourId = @TourId;
+END;
+GO
+
+-- Stored Procedure CancelTour marks a tour as cancelled (changes only Status)
+CREATE OR ALTER PROCEDURE CancelTour
+	@TourId INT
+AS
+BEGIN
+	UPDATE Tour SET Status = 'Cancelled' WHERE TourId = @TourId;
+END;
+GO
+
+-- Stored procedures for Booking table
+
+-- Stored Procedure GetBooking returns a booking by its BookingId
+-- TourManager uses it to check whether bookings exist and how many places it had before cancelling
+CREATE OR ALTER PROCEDURE GetBooking
+	@BookingId INT
+AS
+BEGIN
+	SELECT BookingId, TourId, VisitorName, VisitorEmail, Adults, 
+	Children, Students, Seniors, TotalPrice, BookedAt, Status
+	FROM Booking
+	WHERE BookingId = @BookingId;
+END;
+GO
+
+-- Stored Procedure SaveBooking saves a booking and adds its places to the tour's BookedCount (in one transaction)
+CREATE OR ALTER PROCEDURE SaveBooking
+	@TourId INT,
+	@VisitorName VARCHAR(100),
+	@VisitorEmail VARCHAR(100),
+	@Adults INT,
+	@Children INT,
+	@Students INT,
+	@Seniors INT,
+	@TotalPrice DECIMAL(7,2),
+	@BookedAt DateTime,
+	@Status VARCHAR(20)
+AS
+BEGIN
+	SET XACT_ABORT ON; -- if anything fails, undo everything
+	BEGIN TRANSACTION;
+
+		-- Save the booking
+		INSERT INTO Booking(TourId, VisitorName, VisitorEmail, Adults, Children, Students, Seniors, TotalPrice, BookedAt, Status)
+		VALUES(@TourId, @VisitorName, @VisitorEmail, @Adults, @Children, @Students, @Seniors, @TotalPrice, @BookedAt, @Status);
+
+		-- Remember the new ID straight away
+		DECLARE @NewBookingId INT = CAST(SCOPE_IDENTITY() AS INT);
+
+		-- Add the places to the tour
+		UPDATE Tour
+		SET BookedCount = BookedCount + (@Adults + @Children + @Students + @Seniors)
+		WHERE TourId = @TourId;
+
+	COMMIT TRANSACTION;
+
+	SELECT @NewBookingId AS NewBookingId;
+	
+END;
+GO
+
+-- Stored Procedure CancelBooking marks a booking as Cancelled and gives its places back to the tour
+CREATE OR ALTER PROCEDURE CancelBooking
+	@BookingId INT
+AS
+BEGIN
+	SET XACT_ABORT ON;
+	BEGIN TRANSACTION;
+
+		-- Look up the booking's tour and places (only if it is still confirmed)
+		DECLARE @TourId INT, @Places INT;
+
+		SELECT @TourId = TourId,
+			   @Places = Adults + Children + Students + Seniors
+		FROM Booking
+		WHERE BookingId = @BookingId AND Status = 'Confirmed';
+
+		-- Mark the booking as cancelled
+		UPDATE Booking
+		SET Status = 'Cancelled'
+		WHERE BookingId = @BookingId AND Status = 'Confirmed';
+
+		-- Give the places back to the tour
+		UPDATE Tour
+		SET BookedCount = BookedCount - @Places
+		WHERE TourId = @TourId;
+
+	COMMIT TRANSACTION;
 END;
 GO
