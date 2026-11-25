@@ -281,4 +281,29 @@ public sealed class SimpleHashTableTests
         Assert.IsTrue(_table.ContainsKey(18));
         Assert.AreEqual(1, _table.Count);
     }
+    
+    // HT27: Removing from an empty table changes nothing
+    [TestMethod]
+    public void Remove_EmptyTable_ReturnsFalse()
+    {
+        bool removed = _table.Remove(30);
+        Assert.IsFalse(removed);
+        Assert.AreEqual(0, _table.Count);
+    }
+        
+    // HT28: GetAllValues still returns every tour after a resize
+    [TestMethod]
+    public void GetAllValues_AfterResize_ReturnsEveryTourOnce()
+    {
+        for (int i = 1; i <= 13; i++)
+        {
+            _table.Put(i, "Tour" + i);
+        }
+        string[] all = _table.GetAllValues();
+        Assert.HasCount(13, all);
+        CollectionAssert.Contains(all, "Tour1");
+        CollectionAssert.AllItemsAreUnique(all);
+        CollectionAssert.Contains(all, "Tour13");
+    }
+
 }
