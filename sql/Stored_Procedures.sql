@@ -95,9 +95,8 @@ END;
 GO
 
 -- Stored procedures for Booking table
-
 -- Stored Procedure GetBooking returns a booking by its BookingId
--- TourManager uses it to check whether bookings exist and how many places it had before cancelling
+-- TourManager uses it to check whether the booking exists and how many places it had before cancelling
 CREATE OR ALTER PROCEDURE GetBooking
 	@BookingId INT
 AS
@@ -172,5 +171,160 @@ BEGIN
 		WHERE TourId = @TourId;
 
 	COMMIT TRANSACTION;
+END;
+GO
+
+-- Stored procedures for Guide table
+-- Stored Procedure GetGuides returns every guide (used to fill the guide list in the Admin form)
+CREATE OR ALTER PROCEDURE GetGuides
+AS
+BEGIN
+	SELECT GuideId, GuideName, GuideLanguages, Phone 
+	FROM Guide;
+END;
+GO
+
+-- Stored Procedure SaveGuide adds a new guide, then returns the new GuideId that SQL Server created
+CREATE OR ALTER PROCEDURE SaveGuide
+	@GuideName VARCHAR(100),
+	@GuideLanguages VARCHAR(100),
+	@Phone VARCHAR(30)
+AS
+BEGIN
+	INSERT INTO Guide (GuideName, GuideLanguages, Phone)
+	VALUES (@GuideName, @GuideLanguages, @Phone);
+
+	SELECT CAST(SCOPE_IDENTITY() AS INT) AS NewGuideId;
+END;
+GO
+
+-- Stored Procedure UpdateGuide changes an existing guide's details, chosen by its GuideId
+CREATE OR ALTER PROCEDURE UpdateGuide
+	@GuideId INT,
+	@GuideName VARCHAR(100),
+	@GuideLanguages VARCHAR(100),
+	@Phone VARCHAR(30)
+AS
+BEGIN
+	UPDATE Guide
+	SET GuideName = @GuideName,
+		GuideLanguages = @GuideLanguages,
+		Phone = @Phone
+	WHERE GuideId = @GuideId;
+END;
+GO
+
+-- Stored Procedure DeleteGuide removes a guide, chosen by its GuideId
+CREATE OR ALTER PROCEDURE DeleteGuide
+	@GuideId INT
+AS
+BEGIN
+	DELETE FROM Guide WHERE GuideId = @GuideId;
+END;
+GO
+
+
+-- Stored procedures for Exhibit table
+-- Stored Procedure GetExhibits returns every exhibit (used to fill the exhibit list in the Admin form)
+CREATE OR ALTER PROCEDURE GetExhibits
+AS
+BEGIN
+	SELECT ExhibitId, ExhibitName, Type, ArtistOrMaker, Period, 
+	Origin, Theme, Room, Description, OnDisplay
+	FROM Exhibit;
+END;
+GO
+
+-- Stored Procedure SaveExhibit adds a new exhibit, then returns the new ExhibitId that SQL Server created
+CREATE OR ALTER PROCEDURE SaveExhibit
+	@ExhibitName VARCHAR(100),
+	@Type VARCHAR(30),
+	@ArtistOrMaker VARCHAR(100),
+	@Period VARCHAR(50),
+	@Origin VARCHAR(50),
+	@Theme VARCHAR(50),
+	@Room VARCHAR(20),
+	@Description VARCHAR(600),
+	@OnDisplay BIT
+AS
+BEGIN
+	INSERT INTO Exhibit (ExhibitName, Type, ArtistOrMaker, Period, Origin, Theme, Room, Description, OnDisplay)
+	VALUES (@ExhibitName, @Type, @ArtistOrMaker, @Period, @Origin, @Theme, @Room, @Description, @OnDisplay);
+
+	SELECT CAST(SCOPE_IDENTITY() AS INT) AS NewExhibitId;
+END;
+GO
+
+-- Stored Procedure UpdateExhibit changes an existing exhibit's details, chosen by its ExhibitId
+CREATE OR ALTER PROCEDURE UpdateExhibit
+	@ExhibitId INT,
+	@ExhibitName VARCHAR(100),
+	@Type VARCHAR(30),
+	@ArtistOrMaker VARCHAR(100),
+	@Period VARCHAR(50),
+	@Origin VARCHAR(50),
+	@Theme VARCHAR(50),
+	@Room VARCHAR(20),
+	@Description VARCHAR(600),
+	@OnDisplay BIT
+AS
+BEGIN
+	UPDATE Exhibit
+	SET ExhibitName = @ExhibitName,
+		Type = @Type,
+		ArtistOrMaker = @ArtistOrMaker,
+		Period = @Period,
+		Origin = @Origin,
+		Theme = @Theme,
+		Room = @Room,
+		Description = @Description,
+		OnDisplay = @OnDisplay
+	WHERE ExhibitId = @ExhibitId;
+END;
+GO
+
+-- Stored Procedure DeleteExhibit removes an exhibit, chosen by its ExhibitId
+CREATE OR ALTER PROCEDURE DeleteExhibit
+	@ExhibitId INT
+AS
+BEGIN
+	DELETE FROM Exhibit WHERE ExhibitId = @ExhibitId;
+END;
+GO
+
+-- Stored procedures for TourStop table
+-- Stored Procedure GetTourStops returns the stops of one tour, in route order (stop 1, stop 2, stop 3...)
+CREATE OR ALTER PROCEDURE GetTourStops
+	@TourId INT
+AS
+BEGIN
+	SELECT TourId, ExhibitId, StopOrder
+	FROM TourStop
+	WHERE TourId = @TourId
+	ORDER BY StopOrder;
+END;
+GO
+
+-- Stored Procedure SaveTourStop adds an exhibit as a stop on a tour (no IDENTITY is used since both TourId and ExhibitId are the key of the table)
+CREATE OR ALTER PROCEDURE SaveTourStop
+	@TourId INT,
+	@ExhibitId INT,
+	@StopOrder INT
+AS
+BEGIN
+	INSERT INTO TourStop (TourId, ExhibitId, StopOrder)
+	VALUES (@TourId, @ExhibitId, @StopOrder);
+END;
+GO
+
+-- Stored Procedure DeleteTourStop removes one stop chosen by its TourId and ExhibitId
+CREATE OR ALTER PROCEDURE DeleteTourStop
+	@TourId INT,
+	@ExhibitId INT
+AS
+BEGIN
+	DELETE FROM TourStop 
+	WHERE TourId = @TourId AND
+		  ExhibitId = @ExhibitId;
 END;
 GO
