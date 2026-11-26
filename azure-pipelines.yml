@@ -1,0 +1,43 @@
+trigger:
+  branches:
+    include: [ main, submain ]
+
+pr:
+  branches:
+    include: [ main, submain ]
+
+pool:
+  vmImage: windows-latest          # WinForms needs Windows
+
+steps:
+- task: UseDotNet@2
+  displayName: Install .NET 10
+  inputs:
+    version: '10.0.x'
+
+- script: dotnet build src/MuseumTourManagement.slnx -c Release
+  displayName: Build
+
+- script: >-
+    dotnet test src/MuseumTourManagement.slnx -c Release --no-build
+    --logger trx --results-directory $(Agent.TempDirectory)/TestResults
+  displayName: Run unit tests
+
+- task: PublishTestResults@2       # shows results in the Tests tab
+  displayName: Show test results
+  condition: succeededOrFailed()
+  inputs:
+    testResultsFormat: VSTest
+    testResultsFiles: '**/*.trx'
+    searchFolder: $(Agent.TempDirectory)/TestResults
+
+- script: >-
+    dotnet publish src/MuseumTourManagement/MuseumTourManagement.csproj
+    -c Release -o $(Build.ArtifactStagingDirectory)
+  displayName: Publish app
+
+- task: PublishPipelineArtifact@1
+  displayName: Attach the app to the run
+  inputs:
+    targetPath: $(Build.ArtifactStagingDirectory)
+    artifact: MuseumTourManagement   # the downloadable app
