@@ -12,13 +12,23 @@ namespace MuseumTourManagement.Data
     public class TourData : ITourData
     {
         // Reading the connection string once from App.config
-        private readonly string connectionString =
+        private readonly string _connectionString =
             ConfigurationManager.ConnectionStrings["DatabaseConnectionString"].ConnectionString;
+
+        // Empty or missing text is saved as NULL in the database (and read back as "")
+        private static object TextOrNull(string? value)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return DBNull.Value;
+            }
+            return value;
+        }
 
         // 1. CancelTour sets a tour's status to be Cancelled (called by TourManager.CancelTour)
         public void CancelTour(int tourId)
         {
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlConnection connection = new SqlConnection(_connectionString))
             {
                 connection.Open();
                 SqlCommand command = new SqlCommand("CancelTour", connection);
@@ -31,7 +41,7 @@ namespace MuseumTourManagement.Data
         // 2. GuideExists checks whether a guide exists before a tour is saved (called by TourManager)
         public bool GuideExists(int guideId)
         {
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlConnection connection = new SqlConnection(_connectionString))
             {
                 connection.Open();
                 SqlCommand command = new SqlCommand("GuideExists", connection);
@@ -45,17 +55,17 @@ namespace MuseumTourManagement.Data
         // 3. SaveTour adds a new tour and returns the new TourId (called by TourManager.AddTour)
         public int SaveTour(Tour tour)
         {
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlConnection connection = new SqlConnection(_connectionString))
             {
                 connection.Open();
                 SqlCommand command = new SqlCommand("SaveTour", connection);
                 command.CommandType = CommandType.StoredProcedure;
 
                 command.Parameters.Add("@Title", SqlDbType.VarChar, 100).Value = tour.Title;
-                command.Parameters.Add("@Theme", SqlDbType.VarChar, 50).Value = tour.Theme;
+                command.Parameters.Add("@Theme", SqlDbType.VarChar, 50).Value = TextOrNull(tour.Theme);
                 command.Parameters.Add("@StartTime", SqlDbType.DateTime).Value = tour.StartTime;
                 command.Parameters.Add("@DurationMinutes", SqlDbType.Int).Value = tour.DurationMinutes;
-                command.Parameters.Add("@Language", SqlDbType.VarChar, 30).Value = tour.Language;
+                command.Parameters.Add("@Language", SqlDbType.VarChar, 30).Value = TextOrNull(tour.Language);
                 command.Parameters.Add("@StepFree", SqlDbType.Bit).Value = tour.StepFree;
                 command.Parameters.Add("@Capacity", SqlDbType.Int).Value = tour.Capacity;
                 command.Parameters.Add("@BookedCount", SqlDbType.Int).Value = tour.BookedCount;
@@ -75,7 +85,7 @@ namespace MuseumTourManagement.Data
         // 4. UpdateTour updates a tour's details (called by TourManager.UpdateTour)
         public void UpdateTour(Tour tour)
         {
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlConnection connection = new SqlConnection(_connectionString))
             {
                 connection.Open();
                 SqlCommand command = new SqlCommand("UpdateTour", connection);
@@ -104,7 +114,7 @@ namespace MuseumTourManagement.Data
         // 5. DeleteTour deletes a specific tour (called by TourManager.RemoveTour)
         public void DeleteTour(int tourId)
         {
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlConnection connection = new SqlConnection(_connectionString))
             {
                 connection.Open();
                 SqlCommand command = new SqlCommand("DeleteTour", connection);
@@ -129,7 +139,7 @@ namespace MuseumTourManagement.Data
             Tour[] tours = new Tour[8]; // starts with 8 spots
             int count = 0; // how many spots are filled
 
-            using(SqlConnection connection = new SqlConnection(connectionString))
+            using(SqlConnection connection = new SqlConnection(_connectionString))
             {
                 connection.Open();
                 SqlCommand command = new SqlCommand("GetTours", connection);

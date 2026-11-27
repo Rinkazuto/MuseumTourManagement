@@ -12,13 +12,23 @@ namespace MuseumTourManagement.Data
 
     public class BookingData : IBookingData
     {
-        private readonly string connectionString =
+        private readonly string _connectionString =
             ConfigurationManager.ConnectionStrings["DatabaseConnectionString"].ConnectionString;
+
+        // Empty or missing text is saved as NULL in the database (and read back as "")
+        private static object TextOrNull(string? value)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return DBNull.Value;
+            }
+            return value;
+        }
 
         // 1. CancelBooking marks a booking as Cancelled and gives its places back to the tour (called by TourManager.CancelBooking)
         public void CancelBooking(int bookingId)
         {
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlConnection connection = new SqlConnection(_connectionString))
             {
                 connection.Open();
                 SqlCommand command = new SqlCommand("CancelBooking", connection);
@@ -31,7 +41,7 @@ namespace MuseumTourManagement.Data
         // 2. SaveBooking saves a new booking, adds its places to the tour's BookedCount and returns the new BookingId (called by TourManager.AddBooking)
         public int SaveBooking(Booking booking)
         {
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlConnection connection = new SqlConnection(_connectionString))
             {
                 connection.Open();
                 SqlCommand command = new SqlCommand("SaveBooking", connection);
@@ -39,7 +49,7 @@ namespace MuseumTourManagement.Data
 
                 command.Parameters.Add("@TourId", SqlDbType.Int).Value = booking.TourId;
                 command.Parameters.Add("@VisitorName", SqlDbType.VarChar, 100).Value = booking.VisitorName;
-                command.Parameters.Add("@VisitorEmail", SqlDbType.VarChar, 100).Value = booking.VisitorEmail;
+                command.Parameters.Add("@VisitorEmail", SqlDbType.VarChar, 100).Value = TextOrNull(booking.VisitorEmail);
                 command.Parameters.Add("@Adults", SqlDbType.Int).Value = booking.Adults;
                 command.Parameters.Add("@Children", SqlDbType.Int).Value = booking.Children;
                 command.Parameters.Add("@Students", SqlDbType.Int).Value = booking.Students;
@@ -60,7 +70,7 @@ namespace MuseumTourManagement.Data
         // 3. GetBooking returns one booking by its ID, or null if it does not exist (called by TourManager.CancelBooking)
         public Booking? GetBooking(int bookingId)
         {
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlConnection connection = new SqlConnection(_connectionString))
             {
                 connection.Open();
                 SqlCommand command = new SqlCommand("GetBooking", connection);
