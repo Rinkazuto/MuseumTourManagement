@@ -214,7 +214,15 @@ namespace MuseumTourManagement.Core.DataStructures
             {
                 throw new ArgumentException("Visitor name must be 100 characters or less");
             }
-            if (b.VisitorEmail != null && b.VisitorEmail.Length > 100)
+            if (string.IsNullOrWhiteSpace(b.VisitorEmail))
+            {
+                throw new ArgumentException("Email cannot be blank");
+            }
+            if (!b.VisitorEmail.Contains('@'))
+            {
+                throw new ArgumentException("Email must contain an @");
+            }
+            if (b.VisitorEmail.Length > 100)
             {
                 throw new ArgumentException("Email must be 100 characters or less");
             }
