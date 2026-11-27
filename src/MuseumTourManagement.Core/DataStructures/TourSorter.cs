@@ -5,6 +5,7 @@ namespace MuseumTourManagement.Core.DataStructures
     //our own merge sort to put tours in time order
     public static class TourSorter
     {
+        //based on Cormen et al. (2009) section 2.3.1, merge sort
         //O(k log k), keeps splitting in half then merges back up
         public static void MergeSort(Tour[] tours, int left, int right)
         {
@@ -22,6 +23,7 @@ namespace MuseumTourManagement.Core.DataStructures
             Merge(tours, left, middle, right);
         }
 
+        //based on Cormen et al. (2009) section 2.3.1, the merge step
         //joins the two sorted halves back together
         private static void Merge(Tour[] tours, int left, int middle, int right)
         {

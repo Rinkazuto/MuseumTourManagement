@@ -11,42 +11,42 @@ namespace MuseumTourManagement.Core.DataStructures
         public const decimal ChildRate = 0.50m;
         public const decimal StudentRate = 0.80m;
         public const decimal SeniorRate = 0.70m;
-        private readonly SimpleHashTable<int, Tour> tours = new SimpleHashTable<int, Tour>();
-        private readonly ITourData tourData;
-        private readonly IBookingData bookingData;
+        private readonly SimpleHashTable<int, Tour> _tours = new SimpleHashTable<int, Tour>();
+        private readonly ITourData _tourData;
+        private readonly IBookingData _bookingData;
 
         //app passes the real data classes, tests pass the fakes
         //methods that need the time take now, the form passes DateTime.Now and tests pass a fixed time
         public TourManager(ITourData tourData, IBookingData bookingData)
         {
-            this.tourData = tourData;
-            this.bookingData = bookingData;
+            this._tourData = tourData;
+            this._bookingData = bookingData;
         }
 
         //so the tests can check the count and the resizing
-        public int TourCount => tours.Count;
-        public int TableCapacity => tours.Capacity;
+        public int TourCount => _tours.Count;
+        public int TableCapacity => _tours.Capacity;
 
         //runs once when the app starts, O(n)
         public void LoadTours()
         {
-            Tour[] all = tourData.GetTours();
+            Tour[] all = _tourData.GetTours();
             for (int i = 0; i < all.Length; i++)
             {
-                tours.Put(all[i].TourId, all[i]);
+                _tours.Put(all[i].TourId, all[i]);
             }
         }
 
         //O(1) on average, throws KeyNotFoundException if the tour is not there
         public Tour GetTour(int tourId)
         {
-            return tours.Get(tourId);
+            return _tours.Get(tourId);
         }
 
         //every tour including cancelled ones, in time order, O(n log n)
         public Tour[] GetAllTours()
         {
-            Tour[] all = tours.GetAllValues();
+            Tour[] all = _tours.GetAllValues();
             TourSorter.MergeSort(all, 0, all.Length - 1);
             return all;
         }
@@ -95,21 +95,21 @@ namespace MuseumTourManagement.Core.DataStructures
             {
                 throw new ArgumentException("A new tour cannot be in the past");
             }
-            if (!tourData.GuideExists(t.GuideId))
+            if (!_tourData.GuideExists(t.GuideId))
             {
                 throw new KeyNotFoundException("Guide not found");
             }
             t.BookedCount = 0;
             t.Status = "Scheduled"; //new tours always start as scheduled
-            t.TourId = tourData.SaveTour(t); //database first
-            tours.Put(t.TourId, t); //then the hash table
+            t.TourId = _tourData.SaveTour(t); //database first
+            _tours.Put(t.TourId, t); //then the hash table
         }
 
         //t must be a new Tour object made by the form, not the one GetTour returned,
         //so a refused update never changes the tour already in the hash table
         public void UpdateTour(Tour t)
         {
-            Tour old = tours.Get(t.TourId); //throws if it does not exist
+            Tour old = _tours.Get(t.TourId); //throws if it does not exist
             CheckTour(t);
             t.BookedCount = old.BookedCount; //the form should never change this
             t.Status = old.Status; //the Status only changes through CancelTour (S2-01)
@@ -117,17 +117,17 @@ namespace MuseumTourManagement.Core.DataStructures
             {
                 throw new InvalidOperationException("Capacity cannot be below the " + t.BookedCount + " places already booked");
             }
-            if (!tourData.GuideExists(t.GuideId))
+            if (!_tourData.GuideExists(t.GuideId))
             {
                 throw new KeyNotFoundException("Guide not found");
             }
-            tourData.UpdateTour(t);
-            tours.Put(t.TourId, t); //Put replaces the old one
+            _tourData.UpdateTour(t);
+            _tours.Put(t.TourId, t); //Put replaces the old one
         }
 
         public void CancelTour(int tourId, DateTime now)
         {
-            Tour t = tours.Get(tourId); //throws if it does not exist
+            Tour t = _tours.Get(tourId); //throws if it does not exist
             if (t.Status == "Cancelled")
             {
                 throw new InvalidOperationException("Tour is already cancelled");
@@ -136,21 +136,21 @@ namespace MuseumTourManagement.Core.DataStructures
             {
                 throw new InvalidOperationException("Tour has already started");
             }
-            tourData.CancelTour(tourId); //database first
+            _tourData.CancelTour(tourId); //database first
             t.Status = "Cancelled"; //then the tour in memory
         }
 
         public void RemoveTour(int tourId)
         {
-            tours.Get(tourId); //throws if it does not exist
-            tourData.DeleteTour(tourId); //throws if it still has bookings or stops
-            tours.Remove(tourId); //only gets here if the delete worked
+            _tours.Get(tourId); //throws if it does not exist
+            _tourData.DeleteTour(tourId); //throws if it still has bookings or stops
+            _tours.Remove(tourId); //only gets here if the delete worked
         }
 
         //O(n + k log k), goes through every tour then sorts the ones that matched
         public Tour[] FilterTours(DateTime? day, string? theme, string? language, bool stepFreeOnly, decimal? maxPrice, DateTime now)
         {
-            Tour[] all = tours.GetAllValues();
+            Tour[] all = _tours.GetAllValues();
             Tour[] matches = new Tour[all.Length];
             int count = 0;
             for (int i = 0; i < all.Length; i++)
@@ -205,7 +205,7 @@ namespace MuseumTourManagement.Core.DataStructures
 
         public void AddBooking(Booking b, DateTime now)
         {
-            Tour t = tours.Get(b.TourId); //throws if the tour does not exist
+            Tour t = _tours.Get(b.TourId); //throws if the tour does not exist
             if (string.IsNullOrWhiteSpace(b.VisitorName))
             {
                 throw new ArgumentException("Visitor name cannot be blank");
@@ -249,13 +249,13 @@ namespace MuseumTourManagement.Core.DataStructures
             b.TotalPrice = CalculateTotalPrice(b, t.Price);
             b.BookedAt = now;
             b.Status = "Confirmed";
-            b.BookingId = bookingData.SaveBooking(b); //database first
+            b.BookingId = _bookingData.SaveBooking(b); //database first
             t.BookedCount = t.BookedCount + b.TotalPlaces; //keep the tour in memory up to date
         }
 
         public void CancelBooking(int bookingId, DateTime now)
         {
-            Booking? b = bookingData.GetBooking(bookingId);
+            Booking? b = _bookingData.GetBooking(bookingId);
             if (b == null)
             {
                 throw new KeyNotFoundException("Booking not found");
@@ -264,13 +264,13 @@ namespace MuseumTourManagement.Core.DataStructures
             {
                 throw new InvalidOperationException("Already cancelled");
             }
-            Tour t = tours.Get(b.TourId);
+            Tour t = _tours.Get(b.TourId);
             //exactly 24 hours is too late as well (survey rule), but a cancelled tour can always be cancelled (S2-01)
             if (t.Status == "Scheduled" && t.StartTime - now <= TimeSpan.FromHours(24))
             {
                 throw new InvalidOperationException("Too late to cancel");
             }
-            bookingData.CancelBooking(bookingId); //database first
+            _bookingData.CancelBooking(bookingId); //database first
             t.BookedCount = t.BookedCount - b.TotalPlaces; //give the places back in memory
         }
     }
