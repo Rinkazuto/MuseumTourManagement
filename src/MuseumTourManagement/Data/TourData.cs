@@ -93,10 +93,10 @@ namespace MuseumTourManagement.Data
 
                 command.Parameters.Add("@TourId", SqlDbType.Int).Value = tour.TourId;
                 command.Parameters.Add("@Title", SqlDbType.VarChar, 100).Value = tour.Title;
-                command.Parameters.Add("@Theme", SqlDbType.VarChar, 50).Value = tour.Theme;
+                command.Parameters.Add("@Theme", SqlDbType.VarChar, 50).Value = TextOrNull(tour.Theme);
                 command.Parameters.Add("@StartTime", SqlDbType.DateTime).Value = tour.StartTime;
                 command.Parameters.Add("@DurationMinutes", SqlDbType.Int).Value = tour.DurationMinutes;
-                command.Parameters.Add("@Language", SqlDbType.VarChar, 30).Value = tour.Language;
+                command.Parameters.Add("@Language", SqlDbType.VarChar, 30).Value = TextOrNull(tour.Language);
                 command.Parameters.Add("@StepFree", SqlDbType.Bit).Value = tour.StepFree;
                 command.Parameters.Add("@Capacity", SqlDbType.Int).Value = tour.Capacity;
 
