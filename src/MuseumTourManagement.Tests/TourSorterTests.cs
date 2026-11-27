@@ -1,4 +1,3 @@
-using System.Diagnostics.CodeAnalysis;
 using MuseumTourManagement.Core.DataStructures;
 using MuseumTourManagement.Core.Models;
 
