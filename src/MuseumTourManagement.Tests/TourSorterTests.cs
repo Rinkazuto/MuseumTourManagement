@@ -23,7 +23,7 @@ public sealed class TourSorterTests
             MakeTour(3, new DateTime(2026, 12, 1, 10, 0, 0))
         };
         
-        TourSorter.MergeSort(tours, 0, tours.Length -1);
+        TourSorter.MergeSort(tours, 0, tours.Length - 1);
         
         Assert.HasCount(3, tours);
         Assert.AreEqual(2, tours[0].TourId);
@@ -37,7 +37,7 @@ public sealed class TourSorterTests
     {
         Tour[] tours = new Tour[0];
         
-        TourSorter.MergeSort(tours, 0, tours.Length -1);
+        TourSorter.MergeSort(tours, 0, tours.Length - 1);
         
         Assert.IsEmpty(tours);
     }
@@ -49,7 +49,7 @@ public sealed class TourSorterTests
         Tour only = MakeTour(5, new DateTime(2026, 12, 1, 14, 0, 0));
         Tour[] tours = { only };
         
-        TourSorter.MergeSort(tours, 0, tours.Length -1);
+        TourSorter.MergeSort(tours, 0, tours.Length - 1);
         
         Assert.HasCount(1, tours);
         Assert.AreSame(only, tours[0]);
@@ -68,7 +68,7 @@ public sealed class TourSorterTests
             MakeTour(2, new DateTime(2026, 12, 1, 13, 0, 0)),
         };
         
-        TourSorter.MergeSort(tours, 0, tours.Length -1);
+        TourSorter.MergeSort(tours, 0, tours.Length - 1);
         
         Assert.HasCount(5, tours);
         
@@ -89,7 +89,7 @@ public sealed class TourSorterTests
             MakeTour(3, new DateTime(2026, 12, 1, 10, 0, 0)),
         };
         
-        TourSorter.MergeSort(tours, 0, tours.Length -1);
+        TourSorter.MergeSort(tours, 0, tours.Length - 1);
         
         Assert.HasCount(2, tours);
         Assert.AreEqual(3, tours[0].TourId);
@@ -109,7 +109,7 @@ public sealed class TourSorterTests
             tours[i] = MakeTour(i + 1, baseDate.AddMinutes(rng.Next(0, 4320)));
         }
         
-        TourSorter.MergeSort(tours, 0, tours.Length -1);
+        TourSorter.MergeSort(tours, 0, tours.Length - 1);
         Assert.HasCount(100, tours);
         
         for (int i = 0; i < 99; i++)
@@ -133,7 +133,7 @@ public sealed class TourSorterTests
             tours[i] = MakeTour(i + 1, baseDate.AddMinutes(rng.Next(0, 4320)));
         }
         
-        TourSorter.MergeSort(tours, 0, tours.Length -1);
+        TourSorter.MergeSort(tours, 0, tours.Length - 1);
         Assert.HasCount(100, tours);
         
         bool[] seen = new bool[101];
@@ -169,7 +169,7 @@ public sealed class TourSorterTests
         Assert.IsEmpty(result);
     }
     
-    // SR09: CopyFirst with count 2 returns first two tours of 5
+    // SR09: CopyFirst with count 2 returns the first 2 of 5 tours
     [TestMethod]
     public void CopyFirst_CountTwoOfFive_ReturnsFirstTwoTours()
     {
@@ -196,12 +196,36 @@ public sealed class TourSorterTests
     [DataRow(3, 10, 7, 10, true)]
     [DataRow(7, 10, 3, 10, false)]
     [DataRow(5, 10, 5, 10, true)]
-    
     public void ComesBefore_TimeThenTourId_ReturnsExpected(int xId, int xHour, int yId, int yHour, bool expected)
     {
         Tour x = MakeTour(xId, new DateTime(2026, 12, 1, xHour, 0, 0));
         Tour y = MakeTour(yId, new DateTime(2026, 12, 1, yHour, 0, 0));
         
-        Assert.AreEqual(expected,TourSorter.ComesBefore(x, y));
+        Assert.AreEqual(expected, TourSorter.ComesBefore(x, y));
+    }
+    
+    // SR11: MergeSort refuses a null array
+    [TestMethod]
+    public void MergeSort_NullArray_ThrowsArgumentNullException()
+    {
+        Assert.ThrowsExactly<ArgumentNullException>(() => TourSorter.MergeSort(null!, 0, 2));
+    }
+    
+    // SR12: CopyFirst refuses a count below 0 or above the array length
+    [TestMethod]
+    [DataRow(-1)]
+    [DataRow(6)]
+    public void CopyFirst_CountOutOfRange_ThrowsArgumentOutOfRangeException(int count)
+    {
+        Tour[] tours =
+        {
+            MakeTour(1, new DateTime(2026, 12, 1, 9, 0, 0)),
+            MakeTour(2, new DateTime(2026, 12, 1, 10, 0, 0)),
+            MakeTour(3, new DateTime(2026, 12, 1, 11, 0, 0)),
+            MakeTour(4, new DateTime(2026, 12, 1, 12, 0, 0)),
+            MakeTour(5, new DateTime(2026, 12, 1, 13, 0, 0)),
+        };
+        
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => TourSorter.CopyFirst(tours, count));
     }
 }

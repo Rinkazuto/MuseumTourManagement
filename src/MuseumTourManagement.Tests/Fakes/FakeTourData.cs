@@ -8,14 +8,14 @@ public class FakeTourData : ITourData
     // The stored tours in the fake, using an array
     private Tour[] _tours = new Tour[100];
     
-    //How many slots in _tours are used
+    // How many slots in _tours are used
     private int _count = 0;
     
     // The ID SaveTour gives to the next new tour
     private int _nextId = 1;
     
-    // tour IDs that DeleteTour must refuse
-    public int[] ToursWithBookings = new int[0];
+    // Tour IDs that DeleteTour must refuse
+    public int[] ToursWithBookings = [];
     
     // How many times each method was called, so a test can check if the database was or wasn't used
     public int SaveCalls, UpdateCalls, CancelCalls, DeleteCalls;
@@ -30,7 +30,7 @@ public class FakeTourData : ITourData
     // Returns a copy of every stored tour
     public Tour[] GetTours()
     {
-        Tour[] result = new Tour [_count];
+        Tour[] result = new Tour[_count];
         for (int i = 0; i < _count; i++)
         {
             result[i] = _tours[i];
@@ -66,10 +66,11 @@ public class FakeTourData : ITourData
                 return i;
             }
         }
+        
         return -1;
     }
     
-    // Replaces tour with the same ID
+    // Replaces the tour with the same ID
     public void UpdateTour(Tour tour)
     {
         UpdateCalls++;
