@@ -35,7 +35,7 @@ namespace MuseumTourManagement.Data
         }
 
 
-        // 2. SaveTourStop adds an exhibit as a stop on a tour; adding the same pair twice (error 2627) becomes a clear message
+        // 2. SaveTourStop adds an exhibit as a stop on a tour, a duplicate pair (2627) or an unknown tour or exhibit (547) becomes a clear message
         public void SaveTourStop(TourStop stop)
         {
             using (SqlConnection connection = new SqlConnection(_connectionString))
