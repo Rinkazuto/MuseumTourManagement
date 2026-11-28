@@ -166,7 +166,7 @@ namespace MuseumTourManagement.Data
                             GuideId = (int)reader["GuideId"]
                         };
 
-                        // If array is full, its size is doubled and the tours are copied across it
+                        // If array is full, its size is doubled and the tours are copied across
                         if (count == tours.Length)
                         {
                             Tour[] bigger = new Tour[tours.Length * 2];
