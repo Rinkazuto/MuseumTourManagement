@@ -107,10 +107,14 @@ namespace MuseumTourManagement.Core.DataStructures
 
         //t must be a new Tour object made by the form, not the one GetTour returned,
         //so a refused update never changes the tour already in the hash table
-        public void UpdateTour(Tour t)
+        public void UpdateTour(Tour t, DateTime now)
         {
             Tour old = _tours.Get(t.TourId); //throws if it does not exist
             CheckTour(t);
+            if (t.StartTime != old.StartTime && t.StartTime <= now)
+            {
+                throw new ArgumentException("A tour cannot be moved into the past"); //an old tour can still be edited
+            }
             t.BookedCount = old.BookedCount; //the form should never change this
             t.Status = old.Status; //the Status only changes through CancelTour (S2-01)
             if (t.Capacity < t.BookedCount)
