@@ -295,7 +295,7 @@ public sealed class TourManagerTests
     {
         Tour edit = MakeValidTour();
         edit.TourId = 99;
-        Assert.ThrowsExactly<KeyNotFoundException>(() => _manager.UpdateTour(edit));
+        Assert.ThrowsExactly<KeyNotFoundException>(() => _manager.UpdateTour(edit, Now));
         Assert.AreEqual(0, _tourData.UpdateCalls);
     }
     
@@ -312,13 +312,13 @@ public sealed class TourManagerTests
         if (refused)
         {
             InvalidOperationException ex =
-                Assert.ThrowsExactly<InvalidOperationException>(() => _manager.UpdateTour(edit));
+                Assert.ThrowsExactly<InvalidOperationException>(() => _manager.UpdateTour(edit, Now));
             Assert.AreEqual("Capacity cannot be below the 5 places already booked", ex.Message);
             Assert.AreEqual(0, _tourData.UpdateCalls);
         }
         else
         {
-            _manager.UpdateTour(edit);
+            _manager.UpdateTour(edit, Now);
             Assert.AreEqual(1, _tourData.UpdateCalls);
         }
     }
@@ -332,7 +332,7 @@ public sealed class TourManagerTests
         edit.TourId = 1; 
         edit.BookedCount = 0; 
         edit.Status = "Scheduled"; 
-        _manager.UpdateTour(edit); 
+        _manager.UpdateTour(edit, Now); 
         Assert.AreEqual(5, _manager.GetTour(1).BookedCount); 
         Assert.AreEqual("Cancelled", _manager.GetTour(1).Status); 
         Assert.AreEqual(1, _tourData.UpdateCalls);
@@ -346,7 +346,7 @@ public sealed class TourManagerTests
         Tour edit = MakeValidTour(); 
         edit.TourId = 1; 
         edit.GuideId = 6; 
-        KeyNotFoundException ex = Assert.ThrowsExactly<KeyNotFoundException>(() => _manager.UpdateTour(edit)); 
+        KeyNotFoundException ex = Assert.ThrowsExactly<KeyNotFoundException>(() => _manager.UpdateTour(edit, Now)); 
         Assert.AreEqual("Guide not found", ex.Message); 
         Assert.AreEqual(0, _tourData.UpdateCalls);
     }    
@@ -359,7 +359,7 @@ public sealed class TourManagerTests
         Tour edit = MakeValidTour();
         edit.TourId = 1;
         edit.Title = "";
-        Assert.ThrowsExactly<ArgumentException>(() => _manager.UpdateTour(edit)); 
+        Assert.ThrowsExactly<ArgumentException>(() => _manager.UpdateTour(edit, Now)); 
         Assert.AreSame(seeded, _manager.GetTour(1)); 
         Assert.AreEqual("Leonardo Highlights", _manager.GetTour(1).Title);
     }
@@ -373,7 +373,7 @@ public sealed class TourManagerTests
         edit.TourId = 1;
         edit.Title = "Leonardo Workshop";
         edit.Capacity = 30;
-        _manager.UpdateTour(edit);
+        _manager.UpdateTour(edit, Now);
         Assert.AreEqual("Leonardo Workshop", _manager.GetTour(1).Title);
         Assert.AreEqual(30, _manager.GetTour(1).Capacity);
         Assert.AreEqual(1, _tourData.UpdateCalls);
