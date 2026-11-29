@@ -379,6 +379,47 @@ public sealed class TourManagerTests
         Assert.AreEqual(1, _tourData.UpdateCalls);
     }
     
+    // UT07: Moving a start time to now or earlier is refused, one minute later is accepted
+    [TestMethod]
+    [DataRow(-1, true)]
+    [DataRow(0, true)]
+    [DataRow(1, false)]
+    public void UpdateTour_MovedStartTime_RefusedAtOrBeforeNow(int minutes, bool refused)
+    {
+        SeedTour(1, 0, "Scheduled");
+        Tour edit = MakeValidTour();
+        edit.TourId = 1;
+        edit.StartTime = Now.AddMinutes(minutes);
+        if (refused)
+        {
+            ArgumentException ex = Assert.ThrowsExactly<ArgumentException>(() => _manager.UpdateTour(edit, Now));
+            Assert.AreEqual("A tour cannot be moved into the past", ex.Message);
+            Assert.AreEqual(0, _tourData.UpdateCalls);
+            Assert.AreEqual(Now.AddDays(3), _manager.GetTour(1).StartTime);
+        }
+        else
+        {
+            _manager.UpdateTour(edit, Now);
+            Assert.AreEqual(1, _tourData.UpdateCalls);
+        }
+        
+    }
+    
+    // UT08: A tour already in the past can still be edited if its start time stays the same
+    [TestMethod]
+    public void UpdateTour_PastTourSameStartTime_Accepted()
+    {
+        Tour seeded = SeedTour(1, 0, "Scheduled");
+        seeded.StartTime = Now.AddDays(-1);
+        Tour edit = MakeValidTour();
+        edit.TourId = 1;
+        edit.StartTime = Now.AddDays(-1);
+        edit.Title = "Leonardo Workshop";
+        _manager.UpdateTour(edit, Now);
+        Assert.AreEqual("Leonardo Workshop", _manager.GetTour(1).Title);
+        Assert.AreEqual(1, _tourData.UpdateCalls);
+    }
+    
     // CN01: Cancelling a missing tour is refused
     [TestMethod]
     public void CancelTour_MissingTour_ThrowsKeyNotFoundException()
