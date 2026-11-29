@@ -117,7 +117,7 @@ CREATE OR ALTER PROCEDURE SaveBooking
 	@Children INT,
 	@Students INT,
 	@Seniors INT,
-	@TotalPrice DECIMAL(7,2),
+	@TotalPrice DECIMAL(9,2),
 	@BookedAt DATETIME,
 	@Status VARCHAR(20)
 AS
