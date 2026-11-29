@@ -56,7 +56,7 @@ namespace MuseumTourManagement.Data
                 command.Parameters.Add("@Seniors", SqlDbType.Int).Value = booking.Seniors;
 
                 SqlParameter totalPrice = command.Parameters.Add("@TotalPrice", SqlDbType.Decimal);
-                totalPrice.Precision = 7; // DECIMAL(7,2) = 7 digits in total
+                totalPrice.Precision = 9; // DECIMAL(9,2) = 9 digits in total
                 totalPrice.Scale = 2;     // 2 of them after the decimal point
                 totalPrice.Value = booking.TotalPrice;
 

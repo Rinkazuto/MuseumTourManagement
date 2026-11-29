@@ -54,7 +54,7 @@ CREATE TABLE Booking(
 	Children INT,					-- number of child tickets
 	Students INT,					-- number of student tickets
 	Seniors INT,					-- number of senior tickets
-	TotalPrice DECIMAL(7,2),	    -- total cost of the booking
+	TotalPrice DECIMAL(9,2),	    -- total cost of the booking
 	BookedAt DateTime,				-- when the booking was made
 	Status VARCHAR(20)				-- 'Confirmed' or 'Cancelled'
 );
