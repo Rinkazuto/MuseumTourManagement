@@ -16,7 +16,6 @@ namespace MuseumTourManagement.Core.Agent
         {
             _tourManager = tourManager;
             _getNow = getNow;
-
         }
 
         // 1. find_tours: upcoming tours that match the visitor's filters
@@ -35,11 +34,16 @@ namespace MuseumTourManagement.Core.Agent
             DateTime? dayDate = null;
             if (!string.IsNullOrWhiteSpace(day))
             {
-                if (!DateTime.TryParseExact(day, "yyyy-MM-dd", null, System.Globalization.DateTimeStyles.None, out DateTime parsed))
+                if (!DateTime.TryParseExact(day, "yyyy-MM-dd", CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime parsed))
                 {
                     return "Please give the day as yyyy-MM-dd.";
                 }
                 dayDate = parsed;
+
+                if (maxPrice != null && (maxPrice < 0 || maxPrice > 9999.99m))
+                {
+                    return "Please enter a price between 0 and 9999.99.";
+                }
             }
 
             // Fix the spelling using every upcoming tour, then filter
@@ -58,9 +62,9 @@ namespace MuseumTourManagement.Core.Agent
             {
                 Tour t = matches[i];
                 result = result + "ID " + t.TourId + ": " + t.Title
-                    + ", " + t.StartTime.ToString("ddd dd/MM/yyyy HH:mm")
+                    + ", " + t.StartTime.ToString("ddd dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture)
                     + ", " + t.Theme + ", " + t.Language
-                    + ", £" + t.Price.ToString("0.00")
+                    + ", £" + t.Price.ToString("0.00", CultureInfo.InvariantCulture)
                     + ", step-free: " + (t.StepFree ? "yes" : "no")
                     + ", " + t.PlacesLeft + " places left\n";
             }
@@ -82,12 +86,18 @@ namespace MuseumTourManagement.Core.Agent
                 return "No tour with that ID.";
             }
 
+            string status = t.Status;
+            if (t.Status == "Scheduled" && t.StartTime <= _getNow())
+            {
+                status = "Scheduled (has started)";
+            }
+
             return "ID " + t.TourId + ": " + t.Title
-                + ", status: " + t.Status
-                + ", starts " + t.StartTime.ToString("ddd dd/MM/yyyy HH:mm")
+                + ", status: " + status
+                + ", starts " + t.StartTime.ToString("ddd dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture)
                 + ", " + t.DurationMinutes + " minutes"
                 + ", " + t.Theme + ", " + t.Language
-                + ", £" + t.Price.ToString("0.00")
+                + ", £" + t.Price.ToString("0.00", CultureInfo.InvariantCulture)
                 + ", step-free: " + (t.StepFree ? "yes" : "no")
                 + ", " + t.PlacesLeft + " of " + t.Capacity + " places left";
         }
@@ -107,7 +117,7 @@ namespace MuseumTourManagement.Core.Agent
             {
                 return "Ticket numbers cannot be negative.";
             }
-            if(adults + children + students + seniors == 0)
+            if (adults + children + students + seniors == 0)
             {
                 return "Please ask for at least one ticket.";
             }
@@ -122,6 +132,20 @@ namespace MuseumTourManagement.Core.Agent
                 return "No tour with that ID.";
             }
 
+            if (t.Status != "Scheduled")
+            {
+                return "Tour is cancelled";
+            }
+            if (t.StartTime <= _getNow())
+            {
+                return "Tour has already started";
+            }
+            int places = adults + children + students + seniors;
+            if (places > t.PlacesLeft)
+            {
+                return "Only " + t.PlacesLeft + " places left";
+            }
+
             // Put the ticket numbers in a Booking, because that is what CalculateTotalPrice takes
             Booking b = new Booking
             {
@@ -132,7 +156,7 @@ namespace MuseumTourManagement.Core.Agent
             };
             decimal total = _tourManager.CalculateTotalPrice(b, t.Price);
 
-            return "Quote for " + t.Title + ": £" + total.ToString("0.00")
+            return "Quote for " + t.Title + ": £" + total.ToString("0.00", CultureInfo.InvariantCulture)
                 + " (status: " + t.Status + ", " + t.PlacesLeft + " places left)."
                 + " This is only a quote; book through the booking form.";
         }
@@ -146,10 +170,10 @@ namespace MuseumTourManagement.Core.Agent
                 return null; // filter not used
             }
 
-            for(int i=0; i < tours.Length; i++)
+            for (int i = 0; i < tours.Length; i++)
             {
                 string value = isTheme ? tours[i].Theme : tours[i].Language;
-                if(string.Equals(value, wanted.Trim(), StringComparison.OrdinalIgnoreCase))
+                if (string.Equals(value, wanted.Trim(), StringComparison.OrdinalIgnoreCase))
                 {
                     return value;
                 }

@@ -2,6 +2,9 @@
 using Microsoft.SemanticKernel.ChatCompletion;
 using MuseumTourManagement.Core.Agent;
 using MuseumTourManagement.Core.DataStructures;
+using OpenAI;
+using System.ClientModel;
+using System.Globalization;
 
 namespace MuseumTourManagement.Agent
 {
@@ -16,7 +19,17 @@ namespace MuseumTourManagement.Agent
         {
             // 1. Connect to the AI provider
             IKernelBuilder builder = Kernel.CreateBuilder();
+            string? key = Environment.GetEnvironmentVariable("GEMINI_API_KEY");
+            if (string.IsNullOrWhiteSpace(key))
+            {
+                throw new InvalidOperationException("Assistant not available");
+            }
+            OpenAIClient client = new OpenAIClient(
+                new ApiKeyCredential(key),
+                new OpenAIClientOptions { Endpoint = new Uri("https://generativelanguage.googleapis.com/v1beta/openai/") });
+            builder.AddOpenAIChatCompletion("gemini-2.5-flash", client);
             _kernel = builder.Build();
+
 
             // 2. Give the AI its arms
             _kernel.Plugins.AddFromObject(new MuseumPlugin(tourManager, getNow), "Museum");
@@ -26,8 +39,8 @@ namespace MuseumTourManagement.Agent
             _history = new ChatHistory();
             _history.AddSystemMessage(
                 "You are the Da Vinci Museum tour assistant. Today is "
-                + getNow().ToString("dddd yyyy-MM-dd") + ". "
-                + "Answer only using the museum functions. You cannot book or cancel;"
+                + getNow().ToString("dddd yyyy-MM-dd", CultureInfo.InvariantCulture) + ". "
+                + "Answer only using the museum functions. You cannot book or cancel; "
                 + "tell visitors to use the booking form for that. Keep answers short.");
         }
 
