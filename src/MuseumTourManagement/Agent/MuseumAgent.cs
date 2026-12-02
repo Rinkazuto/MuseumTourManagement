@@ -9,8 +9,10 @@ using System.Globalization;
 namespace MuseumTourManagement.Agent
 {
     // MuseumAgent connects the AI to our 3 arms in MuseumPlugin
+    // Today's date is set when the agent is created, so the form creates a new agent each time it opens
     public class MuseumAgent
     {
+        private const int MaxMessages = 10; // keep the system message + the last 10 messages
         private readonly Kernel _kernel;
         private readonly IChatCompletionService _chat;
         private readonly ChatHistory _history; // remembers the conversation
@@ -27,9 +29,9 @@ namespace MuseumTourManagement.Agent
             OpenAIClient client = new OpenAIClient(
                 new ApiKeyCredential(key),
                 new OpenAIClientOptions { Endpoint = new Uri("https://generativelanguage.googleapis.com/v1beta/openai/") });
-            builder.AddOpenAIChatCompletion("gemini-2.5-flash", client);
+            string model = Environment.GetEnvironmentVariable("GEMINI_MODEL") ?? "gemini-3.5-flash-lite";
+            builder.AddOpenAIChatCompletion(model, client);
             _kernel = builder.Build();
-
 
             // 2. Give the AI its arms
             _kernel.Plugins.AddFromObject(new MuseumPlugin(tourManager, getNow), "Museum");
@@ -41,22 +43,46 @@ namespace MuseumTourManagement.Agent
                 "You are the Da Vinci Museum tour assistant. Today is "
                 + getNow().ToString("dddd yyyy-MM-dd", CultureInfo.InvariantCulture) + ". "
                 + "Answer only using the museum functions. You cannot book or cancel; "
-                + "tell visitors to use the booking form for that. Keep answers short.");
+                + "tell visitors to use the booking form for that. "
+                + "If a function returns nothing, say so. Never invent tours or prices. "
+                + "Keep answers short.");
         }
-
         // 4. Sends the visitor's question and returns the AI's answer
         public async Task<string> AskAsync(string question)
         {
             _history.AddUserMessage(question);
+            TrimHistory();
             PromptExecutionSettings settings = new PromptExecutionSettings
             {
                 FunctionChoiceBehavior = FunctionChoiceBehavior.Auto() // the AI decides which arm to use
             };
 
-            ChatMessageContent reply = await _chat.GetChatMessageContentAsync(_history, settings, _kernel);
-            string answer = reply.Content ?? "";
-            _history.AddAssistantMessage(answer);
-            return answer;
+            try
+            {
+                ChatMessageContent reply = await _chat.GetChatMessageContentAsync(_history, settings, _kernel);
+                string answer = reply.Content ?? "";
+                _history.AddAssistantMessage(answer);
+                return answer;
+            }
+            catch (Exception)
+            {
+                _history.RemoveAt(_history.Count - 1); // forget the question that got no answer
+                return "Assistant not available right now.";
+            }
+        }
+
+        // Removes the oldest messages, always keeping the system message at position 0
+        private void TrimHistory()
+        {
+            while (_history.Count > MaxMessages + 1)
+            {
+                _history.RemoveAt(1);
+            }
+            // never start with an arm's result whose question was removed
+            while (_history.Count > 1 && _history[1].Role != AuthorRole.User)
+            {
+                _history.RemoveAt(1);
+            }
         }
     }
 }

@@ -34,16 +34,16 @@ namespace MuseumTourManagement.Core.Agent
             DateTime? dayDate = null;
             if (!string.IsNullOrWhiteSpace(day))
             {
-                if (!DateTime.TryParseExact(day, "yyyy-MM-dd", CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime parsed))
+                if (!DateTime.TryParseExact(day, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsed))
                 {
                     return "Please give the day as yyyy-MM-dd.";
                 }
                 dayDate = parsed;
+            }
 
-                if (maxPrice != null && (maxPrice < 0 || maxPrice > 9999.99m))
-                {
-                    return "Please enter a price between 0 and 9999.99.";
-                }
+            if (maxPrice != null && (maxPrice < 0 || maxPrice > 9999.99m))
+            {
+                return "Please enter a price between 0 and 9999.99.";
             }
 
             // Fix the spelling using every upcoming tour, then filter
@@ -134,16 +134,16 @@ namespace MuseumTourManagement.Core.Agent
 
             if (t.Status != "Scheduled")
             {
-                return "Tour is cancelled";
+                return "Tour is cancelled.";
             }
             if (t.StartTime <= _getNow())
             {
-                return "Tour has already started";
+                return "Tour has already started.";
             }
             int places = adults + children + students + seniors;
             if (places > t.PlacesLeft)
             {
-                return "Only " + t.PlacesLeft + " places left";
+                return "Only " + t.PlacesLeft + " places left.";
             }
 
             // Put the ticket numbers in a Booking, because that is what CalculateTotalPrice takes
