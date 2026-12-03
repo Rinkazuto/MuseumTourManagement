@@ -82,6 +82,10 @@ namespace MuseumTourManagement.Core.DataStructures
             {
                 throw new ArgumentException("Price cannot be more than 9999.99"); //price is Decimal(6,2) in SQL
             }
+            if (t.Price * 100 != (long)(t.Price * 100))
+            {
+                throw new ArgumentException("Price can only have 2 decimal places"); //sql would round it so refuse it
+            }
             if (t.Capacity < 1)
             {
                 throw new ArgumentException("Capacity must be at least 1");
@@ -248,6 +252,10 @@ namespace MuseumTourManagement.Core.DataStructures
             }
             if (b.TotalPlaces > t.PlacesLeft)
             {
+                if (t.PlacesLeft == 1)
+                {
+                    throw new InvalidOperationException("Only 1 place left");
+                }
                 throw new InvalidOperationException("Only " + t.PlacesLeft + " places left");
             }
             b.TotalPrice = CalculateTotalPrice(b, t.Price);
