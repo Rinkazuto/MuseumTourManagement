@@ -211,6 +211,17 @@ namespace MuseumTourManagement.Core.DataStructures
             return (decimal)(long)(total * 100 + 0.5m) / 100; //halves round up like SQL Server (5.125 gives 5.13)
         }
 
+        //finds one booking by its ID for ManageBookingsForm, bookings are not in the hash table so it asks the database
+        public Booking GetBooking(int bookingId)
+        {
+            Booking? b = _bookingData.GetBooking(bookingId);
+            if (b == null)
+            {
+                throw new KeyNotFoundException("Booking not found");
+            }
+            return b;
+        }
+
         public void AddBooking(Booking b, DateTime now)
         {
             Tour t = _tours.Get(b.TourId); //throws if the tour does not exist
