@@ -83,7 +83,7 @@ public sealed class MuseumPluginTests
     {
         SeedTour(1, 0, "Scheduled");
         Assert.AreEqual("No tour with that ID.", _plugin.TourDetails(tourId));
-    } 
+    }
     
     // AG03: tour_details shows the places left
     [TestMethod]
@@ -119,7 +119,7 @@ public sealed class MuseumPluginTests
         SeedTour(1, 0, "Scheduled");
         MuseumPlugin atStart = new MuseumPlugin(_manager, () => Now.AddDays(3));
         Assert.AreEqual("Tour has already started.", atStart.PriceQuote(1, 1));
-    } 
+    }
     
     // AG07: price_quote refuses more tickets than places left
     [TestMethod]
@@ -144,7 +144,7 @@ public sealed class MuseumPluginTests
     
     // AG09: price_quote refuses an ID that is not stored
     [TestMethod]
-    public void Price_Quote_MissingId_ReturnsMessage()
+    public void PriceQuote_MissingId_ReturnsMessage()
     {
         SeedTour(1, 0, "Scheduled");
         Assert.AreEqual("No tour with that ID.", _plugin.PriceQuote(99, 1));
