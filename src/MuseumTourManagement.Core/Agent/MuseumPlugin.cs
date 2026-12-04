@@ -66,7 +66,7 @@ namespace MuseumTourManagement.Core.Agent
                     + ", " + t.Theme + ", " + t.Language
                     + ", £" + t.Price.ToString("0.00", CultureInfo.InvariantCulture)
                     + ", step-free: " + (t.StepFree ? "yes" : "no")
-                    + ", " + t.PlacesLeft + " places left\n";
+                    + ", " + PlacesText(t.PlacesLeft) + "\n";
             }
             return result;
         }
@@ -143,7 +143,7 @@ namespace MuseumTourManagement.Core.Agent
             int places = adults + children + students + seniors;
             if (places > t.PlacesLeft)
             {
-                return "Only " + t.PlacesLeft + " places left.";
+                return "Only " + PlacesText(t.PlacesLeft) + ".";
             }
 
             // Put the ticket numbers in a Booking, because that is what CalculateTotalPrice takes
@@ -157,7 +157,7 @@ namespace MuseumTourManagement.Core.Agent
             decimal total = _tourManager.CalculateTotalPrice(b, t.Price);
 
             return "Quote for " + t.Title + ": £" + total.ToString("0.00", CultureInfo.InvariantCulture)
-                + " (status: " + t.Status + ", " + t.PlacesLeft + " places left)."
+                + " (status: " + t.Status + ", " + PlacesText(t.PlacesLeft) + ")."
                 + " This is only a quote; book through the booking form.";
         }
 
@@ -180,6 +180,12 @@ namespace MuseumTourManagement.Core.Agent
             }
 
             return wanted; // no match, so FilterTours will find nothing, which is correct
+        }
+
+        // "1 place left" or "5 places left"
+        private static string PlacesText(int places)
+        {
+            return places + (places == 1 ? " place left" : " places left");
         }
 
     }

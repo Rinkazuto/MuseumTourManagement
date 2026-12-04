@@ -50,8 +50,10 @@ namespace MuseumTourManagement.Agent
         // 4. Sends the visitor's question and returns the AI's answer
         public async Task<string> AskAsync(string question)
         {
+            TrimHistory(); // make room first
+            int countBefore = _history.Count; // remember where this question starts
             _history.AddUserMessage(question);
-            TrimHistory();
+            
             PromptExecutionSettings settings = new PromptExecutionSettings
             {
                 FunctionChoiceBehavior = FunctionChoiceBehavior.Auto() // the AI decides which arm to use
@@ -66,7 +68,11 @@ namespace MuseumTourManagement.Agent
             }
             catch (Exception)
             {
-                _history.RemoveAt(_history.Count - 1); // forget the question that got no answer
+                // remove the question and any arm calls added before the failure
+                while (_history.Count > countBefore)
+                {
+                    _history.RemoveAt(_history.Count - 1); // remove one message
+                }
                 return "Assistant not available right now.";
             }
         }
