@@ -11,10 +11,10 @@ public class FakeBookingData : IBookingData
     // How many slots in _bookings are used
     private int _count = 0;
     
-    // The Id SaveBooking gives to the next new booking
+    // The ID SaveBooking gives to the next new booking
     private int _nextId = 1;
     
-    //  How many times SaveBooking was called
+    // How many times SaveBooking was called
     public int SaveCalls;
 
     // How many times CancelBooking was called
