@@ -241,6 +241,28 @@ public sealed class TourManagerTests
         }
     }
     
+    // CT09: Price can only have 2 decimal places
+    [TestMethod]
+    [DataRow("10.25", false)]
+    [DataRow("10.255", true)]
+    public void AddTour_PriceDecimals_RefusedAbove2(string price, bool refused)
+    {
+        Tour tour = MakeValidTour();
+        tour.Price = decimal.Parse(price, CultureInfo.InvariantCulture);
+        if (refused)
+        {
+            ArgumentException ex = Assert.ThrowsExactly<ArgumentException>(() => _manager.AddTour(tour, Now));
+            Assert.AreEqual("Price can only have 2 decimal places", ex.Message);
+            Assert.AreEqual(0, _tourData.SaveCalls);
+        }
+        else
+        {
+            _manager.AddTour(tour, Now);
+            Assert.AreEqual(1, _tourData.SaveCalls);
+        }
+    }
+    
+    
     // AT01: A start time at or before now is refused, one minute later is accepted
     [TestMethod]
     [DataRow(-1, true)]
@@ -894,6 +916,30 @@ public sealed class TourManagerTests
         Assert.AreEqual(1, _bookingData.SaveCalls);
     }
     
+    // AB13: With 1 place left, 1 ticket is accepted and 2 are refused with "place"
+    [TestMethod]
+    [DataRow(1, false)]
+    [DataRow(2, true)]
+    public void AddBooking_OnePlaceLeft_SingularMessage(int tickets, bool refused)
+    {
+        SeedTour(1, 19, "Scheduled");
+        Booking booking = MakeValidBooking(1);
+        booking.Adults = tickets;
+
+        if (refused)
+        {
+            InvalidOperationException ex = Assert.ThrowsExactly<InvalidOperationException>(() => _manager.AddBooking(booking, Now));
+            Assert.AreEqual("Only 1 place left", ex.Message);
+            Assert.AreEqual(0, _bookingData.SaveCalls);
+            Assert.AreEqual(19, _manager.GetTour(1).BookedCount);
+        }
+        else
+        {
+            _manager.AddBooking(booking, Now);
+            Assert.AreEqual(20, _manager.GetTour(1).BookedCount);
+        }
+    }
+    
     // CB01: Cancelling a booking that does not exist is refused
     [TestMethod]
     public void CancelBooking_MissingBooking_ThrowsKeyNotFoundException()
@@ -961,3 +1007,4 @@ public sealed class TourManagerTests
         Assert.AreEqual(1, _bookingData.CancelCalls);
     }
 }
+
