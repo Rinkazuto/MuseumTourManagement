@@ -1,3 +1,4 @@
+using System.Globalization;
 using MuseumTourManagement.Core.Agent;
 using MuseumTourManagement.Core.DataStructures;
 using MuseumTourManagement.Core.Models;
@@ -149,5 +150,53 @@ public sealed class MuseumPluginTests
         SeedTour(1, 0, "Scheduled");
         Assert.AreEqual("No tour with that ID.", _plugin.PriceQuote(99, 1));
         Assert.AreEqual(0, _bookingData.SaveCalls);
+    }
+    
+    // AG10: find_tours refuses a day that is not yyyy-MM-dd
+    [TestMethod]
+    [DataRow("01/12/2026")]
+    [DataRow("tomorrow")]
+    public void FindTours_BadDay_ReturnsMessage(string day)
+    {
+        SeedTour(1, 0, "Scheduled");
+        Assert.AreEqual("Please give the day as yyyy-MM-dd.", _plugin.FindTours(day: day));
+    }
+    
+    // AG11: find_tours max price must be between 0 and 9999.99
+    [TestMethod]
+    [DataRow("-0.01", true)]
+    [DataRow("9999.99", false)]
+    [DataRow("10000", true)]
+    public void FindTours_MaxPrice_RefusedOutsideRange(string price, bool refused)
+    {
+        SeedTour(1, 0, "Scheduled");
+        string result = _plugin.FindTours(maxPrice: decimal.Parse(price, CultureInfo.InvariantCulture));
+        if (refused)
+        {
+            Assert.AreEqual("Please enter a price between 0 and 9999.99.", result);
+        }
+        else
+        {
+            StringAssert.Contains(result, "ID 1:");
+        }
+    }
+    
+    // AG12: tour_details shows "has started" from the start time, not one minute before
+    [TestMethod]
+    [DataRow(-1, false)]
+    [DataRow(0, true)]
+    public void TourDetails_StartTime_ShowsHasStarted(int minutes, bool started)
+    {
+        SeedTour(1, 0, "Scheduled");
+        MuseumPlugin plugin = new MuseumPlugin(_manager, () => Now.AddDays(3).AddMinutes(minutes));
+        string result = plugin.TourDetails(1);
+        if (started)
+        {
+            StringAssert.Contains(result, "status: Scheduled (has started)");
+        }
+        else
+        {
+            StringAssert.Contains(result, "status: Scheduled,");
+        }
     }
 }
