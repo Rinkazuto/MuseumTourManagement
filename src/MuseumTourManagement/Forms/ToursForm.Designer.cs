@@ -56,6 +56,10 @@
             Column12 = new DataGridViewTextBoxColumn();
             btnBookThisTour = new Button();
             btnBack = new Button();
+            label6 = new Label();
+            txtQuestion = new TextBox();
+            btnAsk = new Button();
+            txtAnswer = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dgvTours).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvStops).BeginInit();
             SuspendLayout();
@@ -315,12 +319,51 @@
             btnBack.Text = "Back";
             btnBack.UseVisualStyleBackColor = true;
             // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(21, 598);
+            label6.Name = "label6";
+            label6.Size = new Size(119, 20);
+            label6.TabIndex = 16;
+            label6.Text = "Ask the Assistant";
+            // 
+            // txtQuestion
+            // 
+            txtQuestion.Location = new Point(160, 595);
+            txtQuestion.Name = "txtQuestion";
+            txtQuestion.Size = new Size(701, 27);
+            txtQuestion.TabIndex = 17;
+            // 
+            // btnAsk
+            // 
+            btnAsk.Location = new Point(900, 592);
+            btnAsk.Name = "btnAsk";
+            btnAsk.Size = new Size(181, 34);
+            btnAsk.TabIndex = 18;
+            btnAsk.Text = "Ask";
+            btnAsk.UseVisualStyleBackColor = true;
+            // 
+            // txtAnswer
+            // 
+            txtAnswer.Location = new Point(21, 632);
+            txtAnswer.Multiline = true;
+            txtAnswer.Name = "txtAnswer";
+            txtAnswer.ReadOnly = true;
+            txtAnswer.ScrollBars = ScrollBars.Vertical;
+            txtAnswer.Size = new Size(1060, 60);
+            txtAnswer.TabIndex = 19;
+            // 
             // ToursForm
             // 
             AcceptButton = btnSearch;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1102, 703);
+            Controls.Add(txtAnswer);
+            Controls.Add(btnAsk);
+            Controls.Add(txtQuestion);
+            Controls.Add(label6);
             Controls.Add(btnBack);
             Controls.Add(btnBookThisTour);
             Controls.Add(dgvStops);
@@ -376,5 +419,9 @@
         private DataGridViewTextBoxColumn Column7;
         private DataGridViewTextBoxColumn Column8;
         private DataGridViewTextBoxColumn Column9;
+        private Label label6;
+        private TextBox txtQuestion;
+        private Button btnAsk;
+        private TextBox txtAnswer;
     }
 }

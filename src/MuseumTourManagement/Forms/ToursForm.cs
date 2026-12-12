@@ -5,6 +5,7 @@ using System.Globalization;
 using MuseumTourManagement.Core.DataStructures;
 using MuseumTourManagement.Core.Models;
 using MuseumTourManagement.Data;
+using MuseumTourManagement.Agent;
 
 namespace MuseumTourManagement.Forms
 {
@@ -27,6 +28,9 @@ namespace MuseumTourManagement.Forms
         private bool _lastStepFree = false;
         private decimal? _lastMaxPrice = null;
 
+        //the AI assistant, null when it could not start (for example no API key)
+        private MuseumAgent? _agent = null;
+
         public ToursForm(TourManager tourManager)
         {
             InitializeComponent();
@@ -46,6 +50,9 @@ namespace MuseumTourManagement.Forms
             dgvTours.SelectionChanged += dgvTours_SelectionChanged;
             btnBookThisTour.Click += btnBookThisTour_Click;
             btnBack.Click += btnBack_Click;
+            btnAsk.Click += btnAsk_Click;
+            txtQuestion.Enter += txtQuestion_Enter;
+            txtQuestion.Leave += txtQuestion_Leave;
         }
 
         //prices are shown in pounds with 2 decimals, the same as BookingForm
@@ -201,6 +208,19 @@ namespace MuseumTourManagement.Forms
             Tour[] tours = _tourManager.FilterTours(null, null, null, false, null, DateTime.Now);
             FillDropdowns(tours);
             ShowTours(tours);
+
+            //the assistant needs the GEMINI_API_KEY environment variable
+            try
+            {
+                _agent = new MuseumAgent(_tourManager, () => DateTime.Now);
+            }
+            catch (Exception)
+            {
+                _agent = null;
+                txtAnswer.Text = "Assistant not available.";
+                txtQuestion.Enabled = false;
+                btnAsk.Enabled = false;
+            }
         }
 
         //Search: reads the filters, checks the max price, then shows the matching tours
@@ -304,6 +324,46 @@ namespace MuseumTourManagement.Forms
         private void btnBack_Click(object? sender, EventArgs e)
         {
             Close();
+        }
+
+        //sends the question to the assistant and shows its answer
+        private async void btnAsk_Click(object? sender, EventArgs e)
+        {
+            if (_agent == null)
+            {
+                return;
+            }
+            string question = txtQuestion.Text.Trim();
+            if (question == "")
+            {
+                MessageBox.Show("Please type a question.", "Tours", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtQuestion.Focus();
+                return;
+            }
+            //stops a second question while the first one is still waiting
+            btnAsk.Enabled = false;
+            txtAnswer.Text = "Thinking...";
+            try
+            {
+                txtAnswer.Text = await _agent.AskAsync(question);
+            }
+            finally
+            {
+                //the button comes back even if something went wrong
+                btnAsk.Enabled = true;
+            }
+        }
+
+        //while typing a question, Enter clicks Ask instead of search
+        private void txtQuestion_Enter(object? sender, EventArgs e)
+        {
+            AcceptButton = btnAsk;
+        }
+
+        //back in the filters, Enter clicks Search again
+        private void txtQuestion_Leave(object? sender, EventArgs e)
+        {
+            AcceptButton = btnSearch;
         }
     }
 }
