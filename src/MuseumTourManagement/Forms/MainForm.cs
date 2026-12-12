@@ -7,13 +7,14 @@ public partial class MainForm : Form
 {
     //the one TourManager made in Program.cs, passed on to every form this opens
     private readonly TourManager _manager;
-    
+
     public MainForm(TourManager manager)
     {
         InitializeComponent();
         _manager = manager;
         btnBrowseTours.Click += btnBrowseTours_Click;
         btnBookTour.Click += btnBookTour_Click;
+        btnManageBookings.Click += btnManageBookings_Click;
         btnExit.Click += btnExit_Click;
     }
 
@@ -30,6 +31,15 @@ public partial class MainForm : Form
     private void btnBookTour_Click(object? sender, EventArgs e)
     {
         using (BookingForm form = new BookingForm(_manager))
+        {
+            form.ShowDialog(this);
+        }
+    }
+
+    //opens ManageBookingsForm to find or cancel a booking
+    private void btnManageBookings_Click(object? sender, EventArgs e)
+    {
+        using (ManageBookingsForm form = new ManageBookingsForm(_manager))
         {
             form.ShowDialog(this);
         }
