@@ -345,7 +345,9 @@ namespace MuseumTourManagement.Forms
             txtAnswer.Text = "Thinking...";
             try
             {
-                txtAnswer.Text = await _agent.AskAsync(question);
+                string answer = await _agent.AskAsync(question);
+                //a text box only starts a new line with \r\n, gemini sends \n
+                txtAnswer.Text = answer.ReplaceLineEndings("\r\n");
             }
             finally
             {
