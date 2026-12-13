@@ -5,6 +5,8 @@ using System.Globalization;
 using MuseumTourManagement.Core.DataStructures;
 using MuseumTourManagement.Core.Models;
 using MuseumTourManagement.Data;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace MuseumTourManagement.Forms
 {
@@ -17,6 +19,8 @@ namespace MuseumTourManagement.Forms
         private Guide[] _guides = new Guide[0];
         //the tour shown in the boxes, 0 when adding a new tour
         private int _selectedTourId = 0;
+        //sha-256 hash of the staff password, the password itself is only in the README
+        private const string StaffPasswordHash = "69CDB19AFAB1395548510EB98D52AF24BE07F864D6BB3E7FD2C68ADEBBF8C910";
 
         public AdminForm(TourManager tourManager)
         {
@@ -30,12 +34,48 @@ namespace MuseumTourManagement.Forms
             btnUpdate.Click += btnUpdate_Click;
             btnCancelTour.Click += btnCancelTour_Click;
             btnRemove.Click += btnRemove_Click;
+            btnLogin.Click += btnLogin_Click;
+            btnLoginBack.Click += btnBack_Click;
+            //the tours stay hidden until the right password is typed
+            tabAdmin.Visible = false;
+            //enter presses OK and esc presses the panel's Back
+            AcceptButton = btnLogin;
+            CancelButton = btnLoginBack;
         }
 
         //closes the form and goes back to the main menu
         private void btnBack_Click(object? sender, EventArgs e)
         {
             Close();
+        }
+
+        //checks the password and shows the tours if it is right
+        private void btnLogin_Click(object? sender, EventArgs e)
+        {
+            if (txtPassword.Text == "")
+            {
+                MessageBox.Show("Please type the password.", "Admin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPassword.Focus();
+                return;
+            }
+            //hash what was typed and compare it with the stored hash
+            byte[] bytes = Encoding.UTF8.GetBytes(txtPassword.Text);
+            string hash = Convert.ToHexString(SHA256.HashData(bytes));
+            if (hash != StaffPasswordHash)
+            {
+                MessageBox.Show("Wrong password.", "Admin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPassword.Clear();
+                txtPassword.Focus();
+                return;
+            }
+            //right password: hide the panel and show the tours
+            pnlLogin.Visible = false;
+            tabAdmin.Visible = true;
+            //enter no longer presses OK and esc now presses the tours' Back
+            AcceptButton = null;
+            CancelButton = btnBack;
+            //start with empty boxes and no tour picked
+            ClearBoxes();
         }
 
         //sets up the grid and the guide dropdown, then shows every tour
@@ -69,6 +109,8 @@ namespace MuseumTourManagement.Forms
             cboGuide.DataSource = _guides;
             LoadGrid();
             ClearBoxes();
+            //the cursor starts in the password box
+            ActiveControl = txtPassword;
         }
 
         //shows every tour, cancelled ones too, in time order

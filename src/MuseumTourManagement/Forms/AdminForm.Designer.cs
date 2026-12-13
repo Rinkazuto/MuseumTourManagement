@@ -61,12 +61,18 @@
             lblTourId = new Label();
             dgvTours = new DataGridView();
             lblAllTours = new Label();
+            pnlLogin = new Panel();
+            btnLoginBack = new Button();
+            btnLogin = new Button();
+            txtPassword = new TextBox();
+            lblPassword = new Label();
             tabAdmin.SuspendLayout();
             tabTours.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudPrice).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudCapacity).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudDuration).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvTours).BeginInit();
+            pnlLogin.SuspendLayout();
             SuspendLayout();
             // 
             // tabAdmin
@@ -285,18 +291,18 @@
             // 
             // lblStatus
             // 
-            lblStatus.Location = new Point(520, 445);
+            lblStatus.Location = new Point(560, 445);
             lblStatus.Name = "lblStatus";
-            lblStatus.Size = new Size(170, 23);
+            lblStatus.Size = new Size(130, 23);
             lblStatus.TabIndex = 13;
             lblStatus.Text = "Status:";
             lblStatus.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblPrice
             // 
-            lblPrice.Location = new Point(520, 325);
+            lblPrice.Location = new Point(560, 325);
             lblPrice.Name = "lblPrice";
-            lblPrice.Size = new Size(170, 23);
+            lblPrice.Size = new Size(130, 23);
             lblPrice.TabIndex = 11;
             lblPrice.Text = "Price (£):";
             lblPrice.TextAlign = ContentAlignment.MiddleRight;
@@ -312,72 +318,72 @@
             // 
             // lblCapacity
             // 
-            lblCapacity.Location = new Point(520, 285);
+            lblCapacity.Location = new Point(560, 285);
             lblCapacity.Name = "lblCapacity";
-            lblCapacity.Size = new Size(170, 23);
+            lblCapacity.Size = new Size(130, 23);
             lblCapacity.TabIndex = 9;
             lblCapacity.Text = "Capacity:";
             lblCapacity.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblGuide
             // 
-            lblGuide.Location = new Point(520, 365);
+            lblGuide.Location = new Point(560, 365);
             lblGuide.Name = "lblGuide";
-            lblGuide.Size = new Size(170, 23);
+            lblGuide.Size = new Size(130, 23);
             lblGuide.TabIndex = 8;
             lblGuide.Text = "Guide:";
             lblGuide.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblDuration
             // 
-            lblDuration.Location = new Point(520, 245);
+            lblDuration.Location = new Point(560, 245);
             lblDuration.Name = "lblDuration";
-            lblDuration.Size = new Size(170, 23);
+            lblDuration.Size = new Size(130, 23);
             lblDuration.TabIndex = 7;
             lblDuration.Text = "Duration (min):";
             lblDuration.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblStart
             // 
-            lblStart.Location = new Point(520, 205);
+            lblStart.Location = new Point(560, 205);
             lblStart.Name = "lblStart";
-            lblStart.Size = new Size(170, 23);
+            lblStart.Size = new Size(130, 23);
             lblStart.TabIndex = 6;
             lblStart.Text = "Start:";
             lblStart.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblLanguage
             // 
-            lblLanguage.Location = new Point(520, 165);
+            lblLanguage.Location = new Point(560, 165);
             lblLanguage.Name = "lblLanguage";
-            lblLanguage.Size = new Size(170, 23);
+            lblLanguage.Size = new Size(130, 23);
             lblLanguage.TabIndex = 5;
             lblLanguage.Text = "Language:";
             lblLanguage.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblTheme
             // 
-            lblTheme.Location = new Point(520, 125);
+            lblTheme.Location = new Point(560, 125);
             lblTheme.Name = "lblTheme";
-            lblTheme.Size = new Size(170, 23);
+            lblTheme.Size = new Size(130, 23);
             lblTheme.TabIndex = 4;
             lblTheme.Text = "Theme:";
             lblTheme.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblTitle
             // 
-            lblTitle.Location = new Point(520, 85);
+            lblTitle.Location = new Point(560, 85);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(170, 23);
+            lblTitle.Size = new Size(130, 23);
             lblTitle.TabIndex = 3;
             lblTitle.Text = "Title:";
             lblTitle.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblTourId
             // 
-            lblTourId.Location = new Point(520, 45);
+            lblTourId.Location = new Point(560, 45);
             lblTourId.Name = "lblTourId";
-            lblTourId.Size = new Size(170, 23);
+            lblTourId.Size = new Size(130, 23);
             lblTourId.TabIndex = 2;
             lblTourId.Text = "Tour ID:";
             lblTourId.TextAlign = ContentAlignment.MiddleRight;
@@ -396,7 +402,7 @@
             dgvTours.RowHeadersVisible = false;
             dgvTours.RowHeadersWidth = 51;
             dgvTours.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvTours.Size = new Size(470, 330);
+            dgvTours.Size = new Size(535, 330);
             dgvTours.TabIndex = 1;
             // 
             // lblAllTours
@@ -408,12 +414,59 @@
             lblAllTours.TabIndex = 0;
             lblAllTours.Text = "All tours, in time order";
             // 
+            // pnlLogin
+            // 
+            pnlLogin.Controls.Add(btnLoginBack);
+            pnlLogin.Controls.Add(btnLogin);
+            pnlLogin.Controls.Add(txtPassword);
+            pnlLogin.Controls.Add(lblPassword);
+            pnlLogin.Location = new Point(12, 12);
+            pnlLogin.Name = "pnlLogin";
+            pnlLogin.Size = new Size(960, 575);
+            pnlLogin.TabIndex = 30;
+            // 
+            // btnLoginBack
+            // 
+            btnLoginBack.Location = new Point(485, 310);
+            btnLoginBack.Name = "btnLoginBack";
+            btnLoginBack.Size = new Size(95, 30);
+            btnLoginBack.TabIndex = 2;
+            btnLoginBack.Text = "Back";
+            btnLoginBack.UseVisualStyleBackColor = true;
+            // 
+            // btnLogin
+            // 
+            btnLogin.Location = new Point(380, 310);
+            btnLogin.Name = "btnLogin";
+            btnLogin.Size = new Size(95, 30);
+            btnLogin.TabIndex = 1;
+            btnLogin.Text = "OK";
+            btnLogin.UseVisualStyleBackColor = true;
+            // 
+            // txtPassword
+            // 
+            txtPassword.Location = new Point(380, 268);
+            txtPassword.Name = "txtPassword";
+            txtPassword.Size = new Size(200, 27);
+            txtPassword.TabIndex = 0;
+            txtPassword.UseSystemPasswordChar = true;
+            // 
+            // lblPassword
+            // 
+            lblPassword.AutoSize = true;
+            lblPassword.Location = new Point(380, 240);
+            lblPassword.Name = "lblPassword";
+            lblPassword.Size = new Size(110, 20);
+            lblPassword.TabIndex = 0;
+            lblPassword.Text = "Staff password:";
+            // 
             // AdminForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnBack;
             ClientSize = new Size(982, 593);
+            Controls.Add(pnlLogin);
             Controls.Add(tabAdmin);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
@@ -428,6 +481,8 @@
             ((System.ComponentModel.ISupportInitialize)nudCapacity).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudDuration).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvTours).EndInit();
+            pnlLogin.ResumeLayout(false);
+            pnlLogin.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -466,5 +521,10 @@
         private Button btnClear;
         private Button btnBack;
         private Label lblDetails;
+        private Panel pnlLogin;
+        private Button btnLogin;
+        private TextBox txtPassword;
+        private Label lblPassword;
+        private Button btnLoginBack;
     }
 }

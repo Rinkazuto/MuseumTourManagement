@@ -46,7 +46,7 @@ public partial class MainForm : Form
         }
     }
 
-    //oopens AdminForm for staff to add, edit, cancel and remove tours
+    //opens AdminForm for staff to add, edit, cancel and remove tours
     private void btnAdmin_Click(object? sender, EventArgs e)
     {
         using (AdminForm form = new AdminForm(_manager))
