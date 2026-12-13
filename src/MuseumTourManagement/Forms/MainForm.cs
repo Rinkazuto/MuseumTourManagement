@@ -15,6 +15,7 @@ public partial class MainForm : Form
         btnBrowseTours.Click += btnBrowseTours_Click;
         btnBookTour.Click += btnBookTour_Click;
         btnManageBookings.Click += btnManageBookings_Click;
+        btnAdmin.Click += btnAdmin_Click;
         btnExit.Click += btnExit_Click;
     }
 
@@ -40,6 +41,15 @@ public partial class MainForm : Form
     private void btnManageBookings_Click(object? sender, EventArgs e)
     {
         using (ManageBookingsForm form = new ManageBookingsForm(_manager))
+        {
+            form.ShowDialog(this);
+        }
+    }
+
+    //oopens AdminForm for staff to add, edit, cancel and remove tours
+    private void btnAdmin_Click(object? sender, EventArgs e)
+    {
+        using (AdminForm form = new AdminForm(_manager))
         {
             form.ShowDialog(this);
         }
