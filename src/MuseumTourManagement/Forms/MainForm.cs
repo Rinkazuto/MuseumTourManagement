@@ -11,6 +11,7 @@ public partial class MainForm : Form
     public MainForm(TourManager manager)
     {
         InitializeComponent();
+        Theme.Apply(this);
         _manager = manager;
         btnBrowseTours.Click += btnBrowseTours_Click;
         btnBookTour.Click += btnBookTour_Click;

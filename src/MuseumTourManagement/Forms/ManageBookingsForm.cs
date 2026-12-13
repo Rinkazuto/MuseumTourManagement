@@ -16,6 +16,7 @@ namespace MuseumTourManagement.Forms
         public ManageBookingsForm(TourManager tourManager)
         {
             InitializeComponent();
+            Theme.Apply(this);
             _tourManager = tourManager;
             //pressing Enter in the booking ID box clicks Find
             AcceptButton = btnFind;

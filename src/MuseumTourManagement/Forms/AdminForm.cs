@@ -25,6 +25,7 @@ namespace MuseumTourManagement.Forms
         public AdminForm(TourManager tourManager)
         {
             InitializeComponent();
+            Theme.Apply(this);
             _tourManager = tourManager;
             btnBack.Click += btnBack_Click;
             Load += AdminForm_Load;

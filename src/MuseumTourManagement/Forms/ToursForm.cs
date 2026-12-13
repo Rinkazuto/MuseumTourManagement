@@ -34,6 +34,7 @@ namespace MuseumTourManagement.Forms
         public ToursForm(TourManager tourManager)
         {
             InitializeComponent();
+            Theme.Apply(this);
             //the rows must stay in the same order as _shownTours, sorted by start time with our merge sort
             foreach (DataGridViewColumn col in dgvTours.Columns)
             {
