@@ -18,6 +18,7 @@ namespace MuseumTourManagement.Forms
         public BookingForm(TourManager tourManager, int startTourId = 0)
         {
             InitializeComponent();
+            Theme.Apply(this);
             _tourManager = tourManager;
             _startTourId = startTourId;
 
