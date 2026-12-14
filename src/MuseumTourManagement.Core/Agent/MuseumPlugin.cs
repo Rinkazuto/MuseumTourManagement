@@ -182,7 +182,7 @@ namespace MuseumTourManagement.Core.Agent
             return null;
         }
 
-        // Finds the real spelling of a theme or language, ignoring capitals ("english", "English")
+        //finds the real spelling of a theme or language, ignoring capitals and a plural s ("english", "Inventions")
         private static string? MatchSpelling(string? wanted, Tour[] tours, bool isTheme)
         {
             if (string.IsNullOrWhiteSpace(wanted))

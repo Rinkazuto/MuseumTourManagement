@@ -48,7 +48,7 @@ namespace MuseumTourManagement.Agent
                 + "Answer only using the museum functions. You cannot book or cancel; "
                 + "tell visitors to use the booking form for that. "
                 + "If a function returns nothing, say so. Never invent tours or prices. "
-                + "Keep answers short.");
+                + "Keep answers short and in plain text, with no ** or other markdown.");
         }
         // 4. Sends the visitor's question and returns the AI's answer
         public async Task<string> AskAsync(string question)
@@ -63,7 +63,7 @@ namespace MuseumTourManagement.Agent
             TrimHistory(); // make room first
             int countBefore = _history.Count; // remember where this question starts
             _history.AddUserMessage(question);
-            
+
             PromptExecutionSettings settings = new PromptExecutionSettings
             {
                 FunctionChoiceBehavior = FunctionChoiceBehavior.Auto() // the AI decides which arm to use
@@ -105,7 +105,7 @@ namespace MuseumTourManagement.Agent
             }
             if (question.Length > MaxQuestionLength)
             {
-                return "Please keep the question under " + MaxQuestionLength + " characters.";
+                return "Please keep the question to " + MaxQuestionLength + " characters or fewer.";
             }
             //two questions at once would mix up the history
             if (_busy)
