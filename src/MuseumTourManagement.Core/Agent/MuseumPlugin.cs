@@ -23,7 +23,7 @@ namespace MuseumTourManagement.Core.Agent
         [Description("Finds upcoming tours. Leave a filter empty to ignore it. Returns each tour's ID.")]
         public string FindTours(
             [Description("Day as yyyy-MM-dd")] string? day = null,
-            [Description("Theme, e.g. Inventions")] string? theme = null,
+            [Description("Theme, e.g. Painting or Invention")] string? theme = null,
             [Description("Language, e.g. English")] string? language = null,
             [Description("Only step-free tours")] bool stepFreeOnly = false,
             [Description("Highest adult ticket price")] decimal? maxPrice = null)
@@ -47,28 +47,33 @@ namespace MuseumTourManagement.Core.Agent
             }
 
             // Fix the spelling using every upcoming tour, then filter
-            Tour[] upcoming = _tourManager.FilterTours(null, null, null, false, null, now);
-            string? exactTheme = MatchSpelling(theme, upcoming, true);
-            string? exactLanguage = MatchSpelling(language, upcoming, false);
+            //only done when a theme or language was given, otherwise it is wasted work
+            string? exactTheme = null;
+            string? exactLanguage = null;
+            if (!string.IsNullOrWhiteSpace(theme) || !string.IsNullOrWhiteSpace(language))
+            {
+                Tour[] upcoming = _tourManager.FilterTours(null, null, null, false, null, now);
+                exactTheme = MatchSpelling(theme, upcoming, true);
+                exactLanguage = MatchSpelling(language, upcoming, false);
+            }
             Tour[] matches = _tourManager.FilterTours(dayDate, exactTheme, exactLanguage, stepFreeOnly, maxPrice, now);
-
             if (matches.Length == 0)
             {
                 return "No upcoming tours match those filters.";
             }
 
-            string result = "";
+            string[] lines = new string[matches.Length];
             for (int i = 0; i < matches.Length; i++)
             {
                 Tour t = matches[i];
-                result = result + "ID " + t.TourId + ": " + t.Title
+                lines[i] = "ID " + t.TourId + ": " + t.Title
                     + ", " + t.StartTime.ToString("ddd dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture)
                     + ", " + t.Theme + ", " + t.Language
                     + ", £" + t.Price.ToString("0.00", CultureInfo.InvariantCulture)
                     + ", step-free: " + (t.StepFree ? "yes" : "no")
-                    + ", " + PlacesText(t.PlacesLeft) + "\n";
+                    + ", " + PlacesText(t.PlacesLeft);
             }
-            return result;
+            return string.Join("\n", lines) + "\n";
         }
 
         // 2. tour_details: everything about one tour, including places left
@@ -117,7 +122,9 @@ namespace MuseumTourManagement.Core.Agent
             {
                 return "Ticket numbers cannot be negative.";
             }
-            if (adults + children + students + seniors == 0)
+            //long so a huge number of tickets cannot overflow and go negative
+            long places = (long)adults + children + students + seniors;
+            if (places == 0)
             {
                 return "Please ask for at least one ticket.";
             }
@@ -132,18 +139,10 @@ namespace MuseumTourManagement.Core.Agent
                 return "No tour with that ID.";
             }
 
-            if (t.Status != "Scheduled")
+            string? problem = QuoteProblem(t, places);
+            if (problem != null)
             {
-                return "Tour is cancelled.";
-            }
-            if (t.StartTime <= _getNow())
-            {
-                return "Tour has already started.";
-            }
-            int places = adults + children + students + seniors;
-            if (places > t.PlacesLeft)
-            {
-                return "Only " + PlacesText(t.PlacesLeft) + ".";
+                return problem;
             }
 
             // Put the ticket numbers in a Booking, because that is what CalculateTotalPrice takes
@@ -161,8 +160,29 @@ namespace MuseumTourManagement.Core.Agent
                 + " This is only a quote; book through the booking form.";
         }
 
+        //why a quote cannot be given for this tour, or null if it can
+        private string? QuoteProblem(Tour t, long places)
+        {
+            if (t.Status != "Scheduled")
+            {
+                return "Tour is cancelled.";
+            }
+            if (t.StartTime <= _getNow())
+            {
+                return "Tour has already started.";
+            }
+            if (t.PlacesLeft == 0)
+            {
+                return "Tour is full.";
+            }
+            if (places > t.PlacesLeft)
+            {
+                return "Only " + PlacesText(t.PlacesLeft) + ".";
+            }
+            return null;
+        }
 
-        // Finds the real spelling of a theme or language, ignoring capitals ("english", "English")
+        //finds the real spelling of a theme or language, ignoring capitals and a plural s ("english", "Inventions")
         private static string? MatchSpelling(string? wanted, Tour[] tours, bool isTheme)
         {
             if (string.IsNullOrWhiteSpace(wanted))
@@ -170,10 +190,12 @@ namespace MuseumTourManagement.Core.Agent
                 return null; // filter not used
             }
 
+            string trimmed = wanted.Trim();
             for (int i = 0; i < tours.Length; i++)
             {
                 string value = isTheme ? tours[i].Theme : tours[i].Language;
-                if (string.Equals(value, wanted.Trim(), StringComparison.OrdinalIgnoreCase))
+                //"Inventions" also finds "Invention"
+                if (string.Equals(value, trimmed, StringComparison.OrdinalIgnoreCase) || string.Equals(value + "s", trimmed, StringComparison.OrdinalIgnoreCase))
                 {
                     return value;
                 }

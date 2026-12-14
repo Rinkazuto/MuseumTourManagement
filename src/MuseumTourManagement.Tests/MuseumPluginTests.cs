@@ -85,7 +85,7 @@ public sealed class MuseumPluginTests
         SeedTour(1, 0, "Scheduled");
         Assert.AreEqual("No tour with that ID.", _plugin.TourDetails(tourId));
     }
-    
+
     // AG03: tour_details shows the places left
     [TestMethod]
     public void TourDetails_StoredTour_ShowsPlacesLeft()
@@ -121,7 +121,7 @@ public sealed class MuseumPluginTests
         MuseumPlugin atStart = new MuseumPlugin(_manager, () => Now.AddDays(3));
         Assert.AreEqual("Tour has already started.", atStart.PriceQuote(1, 1));
     }
-    
+
     // AG07: price_quote refuses more tickets than places left
     [TestMethod]
     [DataRow(18, 3, "Only 2 places left.")]
@@ -142,7 +142,7 @@ public sealed class MuseumPluginTests
         StringAssert.Contains(result, "£30.75");
         Assert.AreEqual(0, _bookingData.SaveCalls);
     }
-    
+
     // AG09: price_quote refuses an ID that is not stored
     [TestMethod]
     public void PriceQuote_MissingId_ReturnsMessage()
@@ -151,7 +151,7 @@ public sealed class MuseumPluginTests
         Assert.AreEqual("No tour with that ID.", _plugin.PriceQuote(99, 1));
         Assert.AreEqual(0, _bookingData.SaveCalls);
     }
-    
+
     // AG10: find_tours refuses a day that is not yyyy-MM-dd
     [TestMethod]
     [DataRow("01/12/2026")]
@@ -161,7 +161,7 @@ public sealed class MuseumPluginTests
         SeedTour(1, 0, "Scheduled");
         Assert.AreEqual("Please give the day as yyyy-MM-dd.", _plugin.FindTours(day: day));
     }
-    
+
     // AG11: find_tours max price must be between 0 and 9999.99
     [TestMethod]
     [DataRow("-0.01", true)]
@@ -180,7 +180,7 @@ public sealed class MuseumPluginTests
             StringAssert.Contains(result, "ID 1:");
         }
     }
-    
+
     // AG12: tour_details shows "has started" from the start time, not one minute before
     [TestMethod]
     [DataRow(-1, false)]
@@ -198,5 +198,51 @@ public sealed class MuseumPluginTests
         {
             StringAssert.Contains(result, "status: Scheduled,");
         }
+    }
+
+    //AG13: price_quote refuses huge ticket numbers, their total used to overflow and slip past the places check
+    [TestMethod]
+    [DataRow(int.MaxValue, 1, 0)]
+    [DataRow(int.MaxValue, int.MaxValue, 2)]
+    public void PriceQuote_HugeTickets_ReturnsMessage(int adults, int children, int students)
+    {
+        SeedTour(1, 0, "Scheduled");
+        Assert.AreEqual("Only 20 places left.", _plugin.PriceQuote(1, adults, children, students));
+        Assert.AreEqual(0, _bookingData.SaveCalls);
+    }
+
+    //AG14: find_tours finds a theme written as a plural, like "Inventions" for "Invention"
+    [TestMethod]
+    [DataRow("Inventions", true)]
+    [DataRow("inventions", true)]
+    [DataRow("Invent", false)]
+    public void FindTours_PluralTheme_FindsTour(string theme, bool found)
+    {
+        Tour tour = MakeValidTour();
+        tour.TourId = 1;
+        tour.Theme = "Invention";
+        tour.Status = "Scheduled";
+        _tourData.Seed(tour);
+        _manager.LoadTours();
+        string result = _plugin.FindTours(theme: theme);
+        if (found)
+        {
+            StringAssert.Contains(result, "ID 1:");
+        }
+        else
+        {
+            Assert.AreEqual("No upcoming tours match those filters.", result);
+        }
+    }
+
+    //AG15: price_quote says a full tour is full, not "Only 0 places left"
+    [TestMethod]
+    [DataRow(1)]
+    [DataRow(5)]
+    public void PriceQuote_FullTour_ReturnsMessage(int adults)
+    {
+        SeedTour(1, 20, "Scheduled");
+        Assert.AreEqual("Tour is full.", _plugin.PriceQuote(1, adults));
+        Assert.AreEqual(0, _bookingData.SaveCalls);
     }
 }
