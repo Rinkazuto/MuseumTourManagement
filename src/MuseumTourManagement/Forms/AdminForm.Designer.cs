@@ -74,6 +74,7 @@
             pnlHeader = new Panel();
             lblSubheading = new Label();
             lblHeading = new Label();
+            pnlDivider = new Panel();
             tabAdmin.SuspendLayout();
             tabTours.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudPrice).BeginInit();
@@ -97,6 +98,7 @@
             // 
             // tabTours
             // 
+            tabTours.Controls.Add(pnlDivider);
             tabTours.Controls.Add(lblCardTitleDetails);
             tabTours.Controls.Add(btnBack);
             tabTours.Controls.Add(btnCancelTour);
@@ -539,6 +541,14 @@
             lblHeading.TabIndex = 0;
             lblHeading.Text = "Staff area";
             // 
+            // pnlDivider
+            // 
+            pnlDivider.BackColor = Color.FromArgb(214, 205, 190);
+            pnlDivider.Location = new Point(556, 10);
+            pnlDivider.Name = "pnlDivider";
+            pnlDivider.Size = new Size(1, 515);
+            pnlDivider.TabIndex = 4;
+            // 
             // AdminForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -617,5 +627,6 @@
         private Label lblLoginInfo;
         private Label lblCardTitleLogin;
         private PictureBox picStaff;
+        private Panel pnlDivider;
     }
 }

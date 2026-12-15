@@ -37,7 +37,7 @@ namespace MuseumTourManagement.Forms
                 else if (c is TabPage tab)
                 {
                     tab.UseVisualStyleBackColor = false;
-                    tab.BackColor = Cream;
+                    tab.BackColor = Color.White;
                 }
                 else if (c is Panel pnl)
                 {
