@@ -51,9 +51,6 @@
             Column9 = new DataGridViewTextBoxColumn();
             lblCardTitleRoute = new Label();
             dgvStops = new DataGridView();
-            Column10 = new DataGridViewTextBoxColumn();
-            Column11 = new DataGridViewTextBoxColumn();
-            Column12 = new DataGridViewTextBoxColumn();
             btnBookThisTour = new Button();
             btnBack = new Button();
             lblCardTitleAssistant = new Label();
@@ -63,9 +60,31 @@
             pnlHeader = new Panel();
             lblSubheading = new Label();
             lblHeading = new Label();
+            pnlCardTour = new Panel();
+            lblCardTitlePrice = new Label();
+            label12 = new Label();
+            lblTourGuide = new Label();
+            label11 = new Label();
+            lblTourStepFree = new Label();
+            label10 = new Label();
+            lblTourTheme = new Label();
+            label9 = new Label();
+            lblTourLanguage = new Label();
+            label8 = new Label();
+            lblTourLength = new Label();
+            label7 = new Label();
+            lblTourTime = new Label();
+            label6 = new Label();
+            lblTourDate = new Label();
+            label5 = new Label();
+            lblCardTitleTour = new Label();
+            Column10 = new DataGridViewTextBoxColumn();
+            Column11 = new DataGridViewTextBoxColumn();
+            Column12 = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvTours).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvStops).BeginInit();
             pnlHeader.SuspendLayout();
+            pnlCardTour.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -182,7 +201,7 @@
             dgvTours.RowHeadersVisible = false;
             dgvTours.RowHeadersWidth = 51;
             dgvTours.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvTours.Size = new Size(1060, 200);
+            dgvTours.Size = new Size(680, 200);
             dgvTours.TabIndex = 11;
             // 
             // Column1
@@ -208,6 +227,7 @@
             Column3.MinimumWidth = 6;
             Column3.Name = "Column3";
             Column3.ReadOnly = true;
+            Column3.Visible = false;
             // 
             // Column4
             // 
@@ -216,6 +236,7 @@
             Column4.MinimumWidth = 6;
             Column4.Name = "Column4";
             Column4.ReadOnly = true;
+            Column4.Visible = false;
             // 
             // Column5
             // 
@@ -232,6 +253,7 @@
             Column6.MinimumWidth = 6;
             Column6.Name = "Column6";
             Column6.ReadOnly = true;
+            Column6.Visible = false;
             // 
             // Column7
             // 
@@ -256,6 +278,7 @@
             Column9.MinimumWidth = 6;
             Column9.Name = "Column9";
             Column9.ReadOnly = true;
+            Column9.Visible = false;
             // 
             // lblCardTitleRoute
             // 
@@ -280,36 +303,15 @@
             dgvStops.RowHeadersVisible = false;
             dgvStops.RowHeadersWidth = 51;
             dgvStops.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvStops.Size = new Size(840, 160);
+            dgvStops.Size = new Size(680, 160);
             dgvStops.TabIndex = 13;
-            // 
-            // Column10
-            // 
-            Column10.HeaderText = "Stop";
-            Column10.MinimumWidth = 6;
-            Column10.Name = "Column10";
-            Column10.ReadOnly = true;
-            // 
-            // Column11
-            // 
-            Column11.HeaderText = "Exhibit";
-            Column11.MinimumWidth = 6;
-            Column11.Name = "Column11";
-            Column11.ReadOnly = true;
-            // 
-            // Column12
-            // 
-            Column12.HeaderText = "Room";
-            Column12.MinimumWidth = 6;
-            Column12.Name = "Column12";
-            Column12.ReadOnly = true;
             // 
             // btnBookThisTour
             // 
             btnBookThisTour.Enabled = false;
-            btnBookThisTour.Location = new Point(900, 511);
+            btnBookThisTour.Location = new Point(15, 340);
             btnBookThisTour.Name = "btnBookThisTour";
-            btnBookThisTour.Size = new Size(181, 40);
+            btnBookThisTour.Size = new Size(330, 40);
             btnBookThisTour.TabIndex = 14;
             btnBookThisTour.Text = "Book this tour";
             btnBookThisTour.UseVisualStyleBackColor = true;
@@ -387,18 +389,218 @@
             lblHeading.TabIndex = 0;
             lblHeading.Text = "Find your tour";
             // 
+            // pnlCardTour
+            // 
+            pnlCardTour.Controls.Add(btnBookThisTour);
+            pnlCardTour.Controls.Add(lblCardTitlePrice);
+            pnlCardTour.Controls.Add(label12);
+            pnlCardTour.Controls.Add(lblTourGuide);
+            pnlCardTour.Controls.Add(label11);
+            pnlCardTour.Controls.Add(lblTourStepFree);
+            pnlCardTour.Controls.Add(label10);
+            pnlCardTour.Controls.Add(lblTourTheme);
+            pnlCardTour.Controls.Add(label9);
+            pnlCardTour.Controls.Add(lblTourLanguage);
+            pnlCardTour.Controls.Add(label8);
+            pnlCardTour.Controls.Add(lblTourLength);
+            pnlCardTour.Controls.Add(label7);
+            pnlCardTour.Controls.Add(lblTourTime);
+            pnlCardTour.Controls.Add(label6);
+            pnlCardTour.Controls.Add(lblTourDate);
+            pnlCardTour.Controls.Add(label5);
+            pnlCardTour.Controls.Add(lblCardTitleTour);
+            pnlCardTour.Location = new Point(720, 241);
+            pnlCardTour.Name = "pnlCardTour";
+            pnlCardTour.Size = new Size(361, 400);
+            pnlCardTour.TabIndex = 21;
+            // 
+            // lblCardTitlePrice
+            // 
+            lblCardTitlePrice.AutoSize = true;
+            lblCardTitlePrice.Location = new Point(200, 288);
+            lblCardTitlePrice.Name = "lblCardTitlePrice";
+            lblCardTitlePrice.Size = new Size(15, 20);
+            lblCardTitlePrice.TabIndex = 16;
+            lblCardTitlePrice.Text = "-";
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Location = new Point(15, 295);
+            label12.Name = "label12";
+            label12.Size = new Size(105, 20);
+            label12.TabIndex = 15;
+            label12.Text = "Price per adult";
+            // 
+            // lblTourGuide
+            // 
+            lblTourGuide.AutoSize = true;
+            lblTourGuide.Location = new Point(120, 243);
+            lblTourGuide.Name = "lblTourGuide";
+            lblTourGuide.Size = new Size(15, 20);
+            lblTourGuide.TabIndex = 14;
+            lblTourGuide.Text = "-";
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Location = new Point(15, 243);
+            label11.Name = "label11";
+            label11.Size = new Size(48, 20);
+            label11.TabIndex = 13;
+            label11.Text = "Guide";
+            // 
+            // lblTourStepFree
+            // 
+            lblTourStepFree.AutoSize = true;
+            lblTourStepFree.Location = new Point(120, 215);
+            lblTourStepFree.Name = "lblTourStepFree";
+            lblTourStepFree.Size = new Size(15, 20);
+            lblTourStepFree.TabIndex = 12;
+            lblTourStepFree.Text = "-";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new Point(15, 215);
+            label10.Name = "label10";
+            label10.Size = new Size(71, 20);
+            label10.TabIndex = 11;
+            label10.Text = "Step-free";
+            // 
+            // lblTourTheme
+            // 
+            lblTourTheme.AutoSize = true;
+            lblTourTheme.Location = new Point(120, 187);
+            lblTourTheme.Name = "lblTourTheme";
+            lblTourTheme.Size = new Size(15, 20);
+            lblTourTheme.TabIndex = 10;
+            lblTourTheme.Text = "-";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new Point(15, 187);
+            label9.Name = "label9";
+            label9.Size = new Size(54, 20);
+            label9.TabIndex = 9;
+            label9.Text = "Theme";
+            // 
+            // lblTourLanguage
+            // 
+            lblTourLanguage.AutoSize = true;
+            lblTourLanguage.Location = new Point(120, 159);
+            lblTourLanguage.Name = "lblTourLanguage";
+            lblTourLanguage.Size = new Size(15, 20);
+            lblTourLanguage.TabIndex = 8;
+            lblTourLanguage.Text = "-";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(15, 159);
+            label8.Name = "label8";
+            label8.Size = new Size(74, 20);
+            label8.TabIndex = 7;
+            label8.Text = "Language";
+            // 
+            // lblTourLength
+            // 
+            lblTourLength.AutoSize = true;
+            lblTourLength.Location = new Point(120, 131);
+            lblTourLength.Name = "lblTourLength";
+            lblTourLength.Size = new Size(15, 20);
+            lblTourLength.TabIndex = 6;
+            lblTourLength.Text = "-";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(15, 131);
+            label7.Name = "label7";
+            label7.Size = new Size(54, 20);
+            label7.TabIndex = 5;
+            label7.Text = "Length";
+            // 
+            // lblTourTime
+            // 
+            lblTourTime.AutoSize = true;
+            lblTourTime.Location = new Point(120, 103);
+            lblTourTime.Name = "lblTourTime";
+            lblTourTime.Size = new Size(15, 20);
+            lblTourTime.TabIndex = 4;
+            lblTourTime.Text = "-";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(15, 103);
+            label6.Name = "label6";
+            label6.Size = new Size(42, 20);
+            label6.TabIndex = 3;
+            label6.Text = "Time";
+            // 
+            // lblTourDate
+            // 
+            lblTourDate.AutoSize = true;
+            lblTourDate.Location = new Point(120, 75);
+            lblTourDate.Name = "lblTourDate";
+            lblTourDate.Size = new Size(15, 20);
+            lblTourDate.TabIndex = 2;
+            lblTourDate.Text = "-";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(15, 75);
+            label5.Name = "label5";
+            label5.Size = new Size(41, 20);
+            label5.TabIndex = 1;
+            label5.Text = "Date";
+            // 
+            // lblCardTitleTour
+            // 
+            lblCardTitleTour.Location = new Point(15, 12);
+            lblCardTitleTour.Name = "lblCardTitleTour";
+            lblCardTitleTour.Size = new Size(330, 55);
+            lblCardTitleTour.TabIndex = 0;
+            lblCardTitleTour.Text = "Choose a tour";
+            // 
+            // Column10
+            // 
+            Column10.FillWeight = 30F;
+            Column10.HeaderText = "Stop";
+            Column10.MinimumWidth = 6;
+            Column10.Name = "Column10";
+            Column10.ReadOnly = true;
+            // 
+            // Column11
+            // 
+            Column11.FillWeight = 200F;
+            Column11.HeaderText = "Exhibit";
+            Column11.MinimumWidth = 6;
+            Column11.Name = "Column11";
+            Column11.ReadOnly = true;
+            // 
+            // Column12
+            // 
+            Column12.HeaderText = "Room";
+            Column12.MinimumWidth = 6;
+            Column12.Name = "Column12";
+            Column12.ReadOnly = true;
+            // 
             // ToursForm
             // 
             AcceptButton = btnSearch;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1102, 793);
+            ClientSize = new Size(1102, 813);
+            Controls.Add(pnlCardTour);
             Controls.Add(pnlHeader);
             Controls.Add(txtAnswer);
             Controls.Add(btnAsk);
             Controls.Add(txtQuestion);
             Controls.Add(lblCardTitleAssistant);
-            Controls.Add(btnBookThisTour);
             Controls.Add(dgvStops);
             Controls.Add(lblCardTitleRoute);
             Controls.Add(dgvTours);
@@ -423,6 +625,8 @@
             ((System.ComponentModel.ISupportInitialize)dgvStops).EndInit();
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
+            pnlCardTour.ResumeLayout(false);
+            pnlCardTour.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -443,11 +647,15 @@
         private DataGridView dgvTours;
         private Label lblCardTitleRoute;
         private DataGridView dgvStops;
-        private DataGridViewTextBoxColumn Column10;
-        private DataGridViewTextBoxColumn Column11;
-        private DataGridViewTextBoxColumn Column12;
         private Button btnBookThisTour;
         private Button btnBack;
+        private Label lblCardTitleAssistant;
+        private TextBox txtQuestion;
+        private Button btnAsk;
+        private TextBox txtAnswer;
+        private Panel pnlHeader;
+        private Label lblSubheading;
+        private Label lblHeading;
         private DataGridViewTextBoxColumn Column1;
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
@@ -457,12 +665,26 @@
         private DataGridViewTextBoxColumn Column7;
         private DataGridViewTextBoxColumn Column8;
         private DataGridViewTextBoxColumn Column9;
-        private Label lblCardTitleAssistant;
-        private TextBox txtQuestion;
-        private Button btnAsk;
-        private TextBox txtAnswer;
-        private Panel pnlHeader;
-        private Label lblSubheading;
-        private Label lblHeading;
+        private Panel pnlCardTour;
+        private Label lblCardTitleTour;
+        private Label label7;
+        private Label lblTourTime;
+        private Label label6;
+        private Label lblTourDate;
+        private Label label5;
+        private Label label11;
+        private Label lblTourStepFree;
+        private Label label10;
+        private Label lblTourTheme;
+        private Label label9;
+        private Label lblTourLanguage;
+        private Label label8;
+        private Label lblTourLength;
+        private Label lblTourGuide;
+        private Label lblCardTitlePrice;
+        private Label label12;
+        private DataGridViewTextBoxColumn Column10;
+        private DataGridViewTextBoxColumn Column11;
+        private DataGridViewTextBoxColumn Column12;
     }
 }

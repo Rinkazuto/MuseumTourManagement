@@ -110,7 +110,7 @@ namespace MuseumTourManagement.Forms
             _shownTours.Clear();
             foreach (Tour t in tours)
             {
-                dgvTours.Rows.Add(t.StartTime.ToString("ddd dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture), t.Title, t.Theme, t.DurationMinutes, t.Language, t.StepFree ? "Yes" : "No", t.PlacesLeft, Money(t.Price), GuideName(t.GuideId));
+                dgvTours.Rows.Add(t.StartTime.ToString("ddd dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture), t.Title, t.Theme, t.DurationMinutes, t.Language, t.StepFree ? "Yes" : "No", t.PlacesLeft == 0 ? "Sold out" : t.PlacesLeft.ToString(), Money(t.Price), GuideName(t.GuideId));
                 _shownTours.Add(t);
             }
 
@@ -123,6 +123,7 @@ namespace MuseumTourManagement.Forms
         {
             dgvStops.Rows.Clear();
             Tour? tour = SelectedTour();
+            ShowTourDetails(tour);
             if (tour == null)
             {
                 btnBookThisTour.Enabled = false;
@@ -290,6 +291,33 @@ namespace MuseumTourManagement.Forms
             _lastMaxPrice = null;
 
             ShowTours(_tourManager.FilterTours(null, null, null, false, null, DateTime.Now));
+        }
+
+        //shows the chosen tour in the card on the right, or dashes when no tour is chosen
+        private void ShowTourDetails(Tour? tour)
+        {
+            if (tour == null)
+            {
+                lblCardTitleTour.Text = "Choose a tour";
+                lblTourDate.Text = "-";
+                lblTourTime.Text = "-";
+                lblTourLength.Text = "-";
+                lblTourLanguage.Text = "-";
+                lblTourTheme.Text = "-";
+                lblTourStepFree.Text = "-";
+                lblTourGuide.Text = "-";
+                lblCardTitlePrice.Text = "-";
+                return;
+            }
+            lblCardTitleTour.Text = tour.Title;
+            lblTourDate.Text = tour.StartTime.ToString("dddd d MMMM yyyy", CultureInfo.InvariantCulture);
+            lblTourTime.Text = tour.StartTime.ToString("HH:mm", CultureInfo.InvariantCulture);
+            lblTourLength.Text = tour.DurationMinutes + " minutes";
+            lblTourLanguage.Text = tour.Language;
+            lblTourTheme.Text = tour.Theme;
+            lblTourStepFree.Text = tour.StepFree ? "Yes" : "No";
+            lblTourGuide.Text = GuideName(tour.GuideId);
+            lblCardTitlePrice.Text = Money(tour.Price);
         }
 
         //a different tour row was selected: show its route
