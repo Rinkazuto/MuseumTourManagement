@@ -62,7 +62,7 @@ namespace MuseumTourManagement.Forms
         {
             btn.FlatStyle = FlatStyle.Flat;
             btn.Font = new Font(btn.Font, FontStyle.Bold);
-            if (btn.Text == "Back" || btn.Text == "Clear" || btn.Text == "Cancel" || btn.Text == "Exit")
+            if (btn.Text == "Back" || btn.Text == "Clear" || btn.Text == "Cancel" || btn.Text == "Exit" || btn.Text == "Admin")
             {
                 btn.BackColor = Color.White;
                 btn.ForeColor = Brown;

@@ -123,9 +123,9 @@
             lblSubheading.AutoSize = true;
             lblSubheading.Location = new Point(22, 50);
             lblSubheading.Name = "lblSubheading";
-            lblSubheading.Size = new Size(272, 20);
+            lblSubheading.Size = new Size(362, 20);
             lblSubheading.TabIndex = 1;
-            lblSubheading.Text = "Type your booking ID to see or cancel it";
+            lblSubheading.Text = "Enter your booking ID to view or cancel your booking";
             // 
             // lblHeading
             // 
