@@ -12,6 +12,7 @@ namespace MuseumTourManagement.Forms
         private static readonly Color Tan = Color.FromArgb(200, 165, 111);
         private static readonly Color Grey = Color.FromArgb(214, 205, 190);
         private static readonly Color Red = Color.FromArgb(170, 49, 40);
+        private static readonly Color DarkBrown = Color.FromArgb(74, 46, 25);
 
         //colours the form and every control on it
         public static void Apply(Form form)
@@ -37,6 +38,20 @@ namespace MuseumTourManagement.Forms
                 {
                     tab.UseVisualStyleBackColor = false;
                     tab.BackColor = Cream;
+                }
+                else if (c is Panel pnl)
+                {
+                    StylePanel(pnl);
+                }
+                else if (c is Label lbl)
+                {
+                    StyleLabel(lbl);
+                }
+                else if (c is TextBox txt && txt.ReadOnly && txt.Parent != null && txt.Parent.Name.StartsWith("pnlCard"))
+                {
+                    //a read-only box on a card looks like plain text
+                    txt.BorderStyle = BorderStyle.None;
+                    txt.BackColor = Color.White;
                 }
                 ApplyTo(c.Controls);
             }
@@ -78,6 +93,39 @@ namespace MuseumTourManagement.Forms
             dgv.AlternatingRowsDefaultCellStyle.BackColor = Cream;
             dgv.DefaultCellStyle.SelectionBackColor = Tan;
             dgv.DefaultCellStyle.SelectionForeColor = Color.Black;
+        }
+
+        //the brown band at the top and the white cards, picked by the start of their name
+        private static void StylePanel(Panel pnl)
+        {
+            if (pnl.Name.StartsWith("pnlHeader"))
+            {
+                pnl.BackColor = DarkBrown;
+            }
+            else if (pnl.Name.StartsWith("pnlCard"))
+            {
+                pnl.BackColor = Color.White;
+                pnl.BorderStyle = BorderStyle.FixedSingle;
+            }
+        }
+
+        //serif titles for the header and the cards, a light colour for the line under the header title
+        private static void StyleLabel(Label lbl)
+        {
+            if (lbl.Name.StartsWith("lblHeading"))
+            {
+                lbl.Font = new Font("Georgia", 20F);
+                lbl.ForeColor = Color.White;
+            }
+            else if (lbl.Name.StartsWith("lblSubheading"))
+            {
+                lbl.ForeColor = Cream;
+            }
+            else if (lbl.Name.StartsWith("lblCardTitle"))
+            {
+                lbl.Font = new Font("Georgia", 14F);
+                lbl.ForeColor = DarkBrown;
+            }
         }
     }
 }
