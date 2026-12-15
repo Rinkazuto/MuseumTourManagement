@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AdminForm));
             tabAdmin = new TabControl();
             tabTours = new TabPage();
             lblCardTitleDetails = new Label();
@@ -62,13 +63,17 @@
             dgvTours = new DataGridView();
             lblCardTitleAllTours = new Label();
             pnlLogin = new Panel();
+            pnlCardLogin = new Panel();
             btnLoginBack = new Button();
             btnLogin = new Button();
             txtPassword = new TextBox();
             lblPassword = new Label();
+            lblLoginInfo = new Label();
+            lblCardTitleLogin = new Label();
+            picStaff = new PictureBox();
             pnlHeader = new Panel();
-            lblHeading = new Label();
             lblSubheading = new Label();
+            lblHeading = new Label();
             tabAdmin.SuspendLayout();
             tabTours.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudPrice).BeginInit();
@@ -76,6 +81,8 @@
             ((System.ComponentModel.ISupportInitialize)nudDuration).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvTours).BeginInit();
             pnlLogin.SuspendLayout();
+            pnlCardLogin.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picStaff).BeginInit();
             pnlHeader.SuspendLayout();
             SuspendLayout();
             // 
@@ -420,49 +427,89 @@
             // 
             // pnlLogin
             // 
-            pnlLogin.Controls.Add(btnLoginBack);
-            pnlLogin.Controls.Add(btnLogin);
-            pnlLogin.Controls.Add(txtPassword);
-            pnlLogin.Controls.Add(lblPassword);
+            pnlLogin.Controls.Add(pnlCardLogin);
             pnlLogin.Location = new Point(12, 92);
             pnlLogin.Name = "pnlLogin";
             pnlLogin.Size = new Size(960, 575);
             pnlLogin.TabIndex = 30;
             // 
+            // pnlCardLogin
+            // 
+            pnlCardLogin.Controls.Add(btnLoginBack);
+            pnlCardLogin.Controls.Add(btnLogin);
+            pnlCardLogin.Controls.Add(txtPassword);
+            pnlCardLogin.Controls.Add(lblPassword);
+            pnlCardLogin.Controls.Add(lblLoginInfo);
+            pnlCardLogin.Controls.Add(lblCardTitleLogin);
+            pnlCardLogin.Controls.Add(picStaff);
+            pnlCardLogin.Location = new Point(180, 137);
+            pnlCardLogin.Name = "pnlCardLogin";
+            pnlCardLogin.Size = new Size(600, 300);
+            pnlCardLogin.TabIndex = 3;
+            // 
             // btnLoginBack
             // 
-            btnLoginBack.Location = new Point(485, 310);
+            btnLoginBack.Location = new Point(417, 200);
             btnLoginBack.Name = "btnLoginBack";
-            btnLoginBack.Size = new Size(95, 30);
+            btnLoginBack.Size = new Size(150, 36);
             btnLoginBack.TabIndex = 2;
             btnLoginBack.Text = "Back";
             btnLoginBack.UseVisualStyleBackColor = true;
             // 
             // btnLogin
             // 
-            btnLogin.Location = new Point(380, 310);
+            btnLogin.Location = new Point(247, 200);
             btnLogin.Name = "btnLogin";
-            btnLogin.Size = new Size(95, 30);
+            btnLogin.Size = new Size(150, 36);
             btnLogin.TabIndex = 1;
             btnLogin.Text = "OK";
             btnLogin.UseVisualStyleBackColor = true;
             // 
             // txtPassword
             // 
-            txtPassword.Location = new Point(380, 268);
+            txtPassword.Location = new Point(247, 145);
             txtPassword.Name = "txtPassword";
-            txtPassword.Size = new Size(200, 27);
+            txtPassword.Size = new Size(320, 27);
             txtPassword.TabIndex = 0;
             txtPassword.UseSystemPasswordChar = true;
             // 
             // lblPassword
             // 
             lblPassword.AutoSize = true;
-            lblPassword.Location = new Point(380, 240);
+            lblPassword.Location = new Point(247, 120);
             lblPassword.Name = "lblPassword";
             lblPassword.Size = new Size(110, 20);
             lblPassword.TabIndex = 0;
             lblPassword.Text = "Staff password:";
+            // 
+            // lblLoginInfo
+            // 
+            lblLoginInfo.AutoSize = true;
+            lblLoginInfo.Location = new Point(247, 68);
+            lblLoginInfo.Name = "lblLoginInfo";
+            lblLoginInfo.Size = new Size(233, 20);
+            lblLoginInfo.TabIndex = 2;
+            lblLoginInfo.Text = "This area is for museum staff only.";
+            // 
+            // lblCardTitleLogin
+            // 
+            lblCardTitleLogin.AutoSize = true;
+            lblCardTitleLogin.Location = new Point(245, 30);
+            lblCardTitleLogin.Name = "lblCardTitleLogin";
+            lblCardTitleLogin.Size = new Size(89, 20);
+            lblCardTitleLogin.TabIndex = 1;
+            lblCardTitleLogin.Text = "Staff sign-in";
+            // 
+            // picStaff
+            // 
+            picStaff.Dock = DockStyle.Left;
+            picStaff.Image = (Image)resources.GetObject("picStaff.Image");
+            picStaff.Location = new Point(0, 0);
+            picStaff.Name = "picStaff";
+            picStaff.Size = new Size(220, 300);
+            picStaff.SizeMode = PictureBoxSizeMode.Zoom;
+            picStaff.TabIndex = 0;
+            picStaff.TabStop = false;
             // 
             // pnlHeader
             // 
@@ -474,15 +521,6 @@
             pnlHeader.Size = new Size(982, 80);
             pnlHeader.TabIndex = 31;
             // 
-            // lblHeading
-            // 
-            lblHeading.AutoSize = true;
-            lblHeading.Location = new Point(20, 10);
-            lblHeading.Name = "lblHeading";
-            lblHeading.Size = new Size(73, 20);
-            lblHeading.TabIndex = 0;
-            lblHeading.Text = "Staff area";
-            // 
             // lblSubheading
             // 
             lblSubheading.AutoSize = true;
@@ -491,6 +529,15 @@
             lblSubheading.Size = new Size(260, 20);
             lblSubheading.TabIndex = 1;
             lblSubheading.Text = "Add, update, cancel and remove tours";
+            // 
+            // lblHeading
+            // 
+            lblHeading.AutoSize = true;
+            lblHeading.Location = new Point(20, 10);
+            lblHeading.Name = "lblHeading";
+            lblHeading.Size = new Size(73, 20);
+            lblHeading.TabIndex = 0;
+            lblHeading.Text = "Staff area";
             // 
             // AdminForm
             // 
@@ -515,7 +562,9 @@
             ((System.ComponentModel.ISupportInitialize)nudDuration).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvTours).EndInit();
             pnlLogin.ResumeLayout(false);
-            pnlLogin.PerformLayout();
+            pnlCardLogin.ResumeLayout(false);
+            pnlCardLogin.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picStaff).EndInit();
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ResumeLayout(false);
@@ -564,5 +613,9 @@
         private Panel pnlHeader;
         private Label lblSubheading;
         private Label lblHeading;
+        private Panel pnlCardLogin;
+        private Label lblLoginInfo;
+        private Label lblCardTitleLogin;
+        private PictureBox picStaff;
     }
 }
