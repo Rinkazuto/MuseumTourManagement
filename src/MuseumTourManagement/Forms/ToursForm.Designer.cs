@@ -49,25 +49,29 @@
             Column7 = new DataGridViewTextBoxColumn();
             Column8 = new DataGridViewTextBoxColumn();
             Column9 = new DataGridViewTextBoxColumn();
-            label5 = new Label();
+            lblCardTitleRoute = new Label();
             dgvStops = new DataGridView();
             Column10 = new DataGridViewTextBoxColumn();
             Column11 = new DataGridViewTextBoxColumn();
             Column12 = new DataGridViewTextBoxColumn();
             btnBookThisTour = new Button();
             btnBack = new Button();
-            label6 = new Label();
+            lblCardTitleAssistant = new Label();
             txtQuestion = new TextBox();
             btnAsk = new Button();
             txtAnswer = new TextBox();
+            pnlHeader = new Panel();
+            lblSubheading = new Label();
+            lblHeading = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvTours).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvStops).BeginInit();
+            pnlHeader.SuspendLayout();
             SuspendLayout();
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(21, 35);
+            label1.Location = new Point(21, 125);
             label1.Name = "label1";
             label1.Size = new Size(35, 20);
             label1.TabIndex = 0;
@@ -77,7 +81,7 @@
             // 
             dtpDay.Checked = false;
             dtpDay.Format = DateTimePickerFormat.Short;
-            dtpDay.Location = new Point(77, 30);
+            dtpDay.Location = new Point(77, 121);
             dtpDay.Name = "dtpDay";
             dtpDay.ShowCheckBox = true;
             dtpDay.Size = new Size(250, 27);
@@ -86,7 +90,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(360, 34);
+            label2.Location = new Point(360, 125);
             label2.Name = "label2";
             label2.Size = new Size(54, 20);
             label2.TabIndex = 2;
@@ -96,7 +100,7 @@
             // 
             cboTheme.DropDownStyle = ComboBoxStyle.DropDownList;
             cboTheme.FormattingEnabled = true;
-            cboTheme.Location = new Point(420, 27);
+            cboTheme.Location = new Point(420, 118);
             cboTheme.Name = "cboTheme";
             cboTheme.Size = new Size(151, 28);
             cboTheme.TabIndex = 3;
@@ -104,7 +108,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(609, 34);
+            label3.Location = new Point(609, 125);
             label3.Name = "label3";
             label3.Size = new Size(74, 20);
             label3.TabIndex = 4;
@@ -114,7 +118,7 @@
             // 
             cboLanguage.DropDownStyle = ComboBoxStyle.DropDownList;
             cboLanguage.FormattingEnabled = true;
-            cboLanguage.Location = new Point(689, 26);
+            cboLanguage.Location = new Point(689, 117);
             cboLanguage.Name = "cboLanguage";
             cboLanguage.Size = new Size(151, 28);
             cboLanguage.TabIndex = 5;
@@ -122,7 +126,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(21, 101);
+            label4.Location = new Point(21, 192);
             label4.Name = "label4";
             label4.Size = new Size(96, 20);
             label4.TabIndex = 6;
@@ -130,7 +134,7 @@
             // 
             // txtMaxPrice
             // 
-            txtMaxPrice.Location = new Point(120, 98);
+            txtMaxPrice.Location = new Point(120, 189);
             txtMaxPrice.MaxLength = 7;
             txtMaxPrice.Name = "txtMaxPrice";
             txtMaxPrice.Size = new Size(125, 27);
@@ -139,7 +143,7 @@
             // chkStepFree
             // 
             chkStepFree.AutoSize = true;
-            chkStepFree.Location = new Point(297, 103);
+            chkStepFree.Location = new Point(297, 194);
             chkStepFree.Name = "chkStepFree";
             chkStepFree.Size = new Size(125, 24);
             chkStepFree.TabIndex = 8;
@@ -148,7 +152,7 @@
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(462, 100);
+            btnSearch.Location = new Point(462, 191);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(94, 29);
             btnSearch.TabIndex = 9;
@@ -157,7 +161,7 @@
             // 
             // btnClear
             // 
-            btnClear.Location = new Point(589, 100);
+            btnClear.Location = new Point(589, 191);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(94, 29);
             btnClear.TabIndex = 10;
@@ -171,7 +175,7 @@
             dgvTours.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvTours.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvTours.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, Column5, Column6, Column7, Column8, Column9 });
-            dgvTours.Location = new Point(21, 150);
+            dgvTours.Location = new Point(21, 241);
             dgvTours.MultiSelect = false;
             dgvTours.Name = "dgvTours";
             dgvTours.ReadOnly = true;
@@ -253,14 +257,14 @@
             Column9.Name = "Column9";
             Column9.ReadOnly = true;
             // 
-            // label5
+            // lblCardTitleRoute
             // 
-            label5.AutoSize = true;
-            label5.Location = new Point(21, 365);
-            label5.Name = "label5";
-            label5.Size = new Size(181, 20);
-            label5.TabIndex = 12;
-            label5.Text = "Route of the selected tour";
+            lblCardTitleRoute.AutoSize = true;
+            lblCardTitleRoute.Location = new Point(21, 446);
+            lblCardTitleRoute.Name = "lblCardTitleRoute";
+            lblCardTitleRoute.Size = new Size(204, 20);
+            lblCardTitleRoute.TabIndex = 12;
+            lblCardTitleRoute.Text = "What you will see on this tour";
             // 
             // dgvStops
             // 
@@ -269,7 +273,7 @@
             dgvStops.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvStops.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvStops.Columns.AddRange(new DataGridViewColumn[] { Column10, Column11, Column12 });
-            dgvStops.Location = new Point(21, 390);
+            dgvStops.Location = new Point(21, 481);
             dgvStops.MultiSelect = false;
             dgvStops.Name = "dgvStops";
             dgvStops.ReadOnly = true;
@@ -303,7 +307,7 @@
             // btnBookThisTour
             // 
             btnBookThisTour.Enabled = false;
-            btnBookThisTour.Location = new Point(900, 420);
+            btnBookThisTour.Location = new Point(900, 511);
             btnBookThisTour.Name = "btnBookThisTour";
             btnBookThisTour.Size = new Size(181, 40);
             btnBookThisTour.TabIndex = 14;
@@ -312,32 +316,32 @@
             // 
             // btnBack
             // 
-            btnBack.Location = new Point(900, 480);
+            btnBack.Location = new Point(985, 25);
             btnBack.Name = "btnBack";
-            btnBack.Size = new Size(181, 40);
+            btnBack.Size = new Size(94, 29);
             btnBack.TabIndex = 15;
             btnBack.Text = "Back";
             btnBack.UseVisualStyleBackColor = true;
             // 
-            // label6
+            // lblCardTitleAssistant
             // 
-            label6.AutoSize = true;
-            label6.Location = new Point(21, 598);
-            label6.Name = "label6";
-            label6.Size = new Size(119, 20);
-            label6.TabIndex = 16;
-            label6.Text = "Ask the Assistant";
+            lblCardTitleAssistant.AutoSize = true;
+            lblCardTitleAssistant.Location = new Point(21, 650);
+            lblCardTitleAssistant.Name = "lblCardTitleAssistant";
+            lblCardTitleAssistant.Size = new Size(239, 20);
+            lblCardTitleAssistant.TabIndex = 16;
+            lblCardTitleAssistant.Text = "Questions? Ask our virtual assistant";
             // 
             // txtQuestion
             // 
-            txtQuestion.Location = new Point(160, 595);
+            txtQuestion.Location = new Point(21, 685);
             txtQuestion.Name = "txtQuestion";
-            txtQuestion.Size = new Size(701, 27);
+            txtQuestion.Size = new Size(840, 27);
             txtQuestion.TabIndex = 17;
             // 
             // btnAsk
             // 
-            btnAsk.Location = new Point(900, 592);
+            btnAsk.Location = new Point(900, 683);
             btnAsk.Name = "btnAsk";
             btnAsk.Size = new Size(181, 34);
             btnAsk.TabIndex = 18;
@@ -346,7 +350,7 @@
             // 
             // txtAnswer
             // 
-            txtAnswer.Location = new Point(21, 632);
+            txtAnswer.Location = new Point(21, 723);
             txtAnswer.Multiline = true;
             txtAnswer.Name = "txtAnswer";
             txtAnswer.ReadOnly = true;
@@ -354,20 +358,49 @@
             txtAnswer.Size = new Size(1060, 60);
             txtAnswer.TabIndex = 19;
             // 
+            // pnlHeader
+            // 
+            pnlHeader.Controls.Add(btnBack);
+            pnlHeader.Controls.Add(lblSubheading);
+            pnlHeader.Controls.Add(lblHeading);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(1102, 80);
+            pnlHeader.TabIndex = 20;
+            // 
+            // lblSubheading
+            // 
+            lblSubheading.AutoSize = true;
+            lblSubheading.Location = new Point(22, 50);
+            lblSubheading.Name = "lblSubheading";
+            lblSubheading.Size = new Size(384, 20);
+            lblSubheading.TabIndex = 1;
+            lblSubheading.Text = "Browse our guided tours and see what each one includes";
+            // 
+            // lblHeading
+            // 
+            lblHeading.AutoSize = true;
+            lblHeading.Location = new Point(20, 10);
+            lblHeading.Name = "lblHeading";
+            lblHeading.Size = new Size(101, 20);
+            lblHeading.TabIndex = 0;
+            lblHeading.Text = "Find your tour";
+            // 
             // ToursForm
             // 
             AcceptButton = btnSearch;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1102, 703);
+            ClientSize = new Size(1102, 793);
+            Controls.Add(pnlHeader);
             Controls.Add(txtAnswer);
             Controls.Add(btnAsk);
             Controls.Add(txtQuestion);
-            Controls.Add(label6);
-            Controls.Add(btnBack);
+            Controls.Add(lblCardTitleAssistant);
             Controls.Add(btnBookThisTour);
             Controls.Add(dgvStops);
-            Controls.Add(label5);
+            Controls.Add(lblCardTitleRoute);
             Controls.Add(dgvTours);
             Controls.Add(btnClear);
             Controls.Add(btnSearch);
@@ -380,11 +413,16 @@
             Controls.Add(label2);
             Controls.Add(dtpDay);
             Controls.Add(label1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "ToursForm";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Tours";
             Load += ToursForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvTours).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvStops).EndInit();
+            pnlHeader.ResumeLayout(false);
+            pnlHeader.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -403,7 +441,7 @@
         private Button btnSearch;
         private Button btnClear;
         private DataGridView dgvTours;
-        private Label label5;
+        private Label lblCardTitleRoute;
         private DataGridView dgvStops;
         private DataGridViewTextBoxColumn Column10;
         private DataGridViewTextBoxColumn Column11;
@@ -419,9 +457,12 @@
         private DataGridViewTextBoxColumn Column7;
         private DataGridViewTextBoxColumn Column8;
         private DataGridViewTextBoxColumn Column9;
-        private Label label6;
+        private Label lblCardTitleAssistant;
         private TextBox txtQuestion;
         private Button btnAsk;
         private TextBox txtAnswer;
+        private Panel pnlHeader;
+        private Label lblSubheading;
+        private Label lblHeading;
     }
 }
