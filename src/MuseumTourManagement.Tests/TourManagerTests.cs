@@ -615,9 +615,12 @@ public sealed class TourManagerTests
     public void FilterTours_ThemeAndLanguage_OnlyMatches()
     {
         SeedTour(1, 0, "Scheduled");
-        Tour t2 = SeedTour(2, 0, "Scheduled");
+        SeedTour(2, 0, "Scheduled");
+        Tour t2 = MakeValidTour();
+        t2.TourId = 2;
         t2.Theme = "Science";
         t2.Language = "Italian";
+        _manager.UpdateTour(t2, Now);
         Tour[] byTheme = _manager.FilterTours(null, "Science", null, false, null, Now);
         Assert.HasCount(1, byTheme);
         Assert.AreEqual(2, byTheme[0].TourId);
@@ -693,7 +696,34 @@ public sealed class TourManagerTests
         Assert.HasCount(1, result);
         Assert.AreEqual(1, result[0].TourId);
     }
-    
+
+    // FT10: After a tour's theme and language change, only the new ones find it
+    [TestMethod]
+    public void FilterTours_AfterThemeChange_FoundUnderNewThemeOnly()
+    {
+        SeedTour(1, 0, "Scheduled");
+        Tour edit = MakeValidTour();
+        edit.TourId = 1;
+        edit.Theme = "Science";
+        edit.Language = "French";
+        _manager.UpdateTour(edit, Now);
+        Assert.HasCount(0, _manager.FilterTours(null, "Renaissance", null, false, null, Now));
+        Assert.HasCount(0, _manager.FilterTours(null, null, "English", false, null, Now));
+        Assert.HasCount(1, _manager.FilterTours(null, "Science", "French", false, null, Now));
+    }
+
+    // FT11: A new tour is found by its theme, and gone after it is removed
+    [TestMethod]
+    public void FilterTours_AfterAddAndRemove_IndexMatches()
+    {
+        Tour tour = MakeValidTour();
+        _manager.AddTour(tour, Now);
+        Assert.HasCount(1, _manager.FilterTours(null, "Renaissance", null, false, null, Now));
+        _manager.RemoveTour(tour.TourId);
+        Assert.HasCount(0, _manager.FilterTours(null, "Renaissance", null, false, null, Now));
+        Assert.HasCount(0, _manager.FilterTours(null, null, "English", false, null, Now));
+    }
+
     // CP01: CalculateTotalPrice applies the discounts and rounds the total once, halves up
     [TestMethod]
     [DataRow(1, 0, 0, 0, "10.25")]

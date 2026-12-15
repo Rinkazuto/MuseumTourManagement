@@ -112,7 +112,7 @@ In Visual Studio click **Test**, then **Run All Tests**. Or use a terminal in th
 dotnet test src/MuseumTourManagement.slnx
 ```
 
-There are 171 test cases. They do not need the database or the API key.
+There are 185 test cases. They do not need the database or the API key.
 
 ## If something goes wrong
 

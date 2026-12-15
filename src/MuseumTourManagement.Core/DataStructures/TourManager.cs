@@ -12,6 +12,8 @@ namespace MuseumTourManagement.Core.DataStructures
         public const decimal StudentRate = 0.80m;
         public const decimal SeniorRate = 0.70m;
         private readonly SimpleHashTable<int, Tour> _tours = new SimpleHashTable<int, Tour>();
+        private readonly TourIndex _byTheme = new TourIndex(); //same tours grouped by theme
+        private readonly TourIndex _byLanguage = new TourIndex(); //and by language
         private readonly ITourData _tourData;
         private readonly IBookingData _bookingData;
 
@@ -33,8 +35,28 @@ namespace MuseumTourManagement.Core.DataStructures
             Tour[] all = _tourData.GetTours();
             for (int i = 0; i < all.Length; i++)
             {
-                _tours.Put(all[i].TourId, all[i]);
+                StoreTour(all[i]);
             }
+        }
+
+        //puts a tour in the hash table and both indexes so they always match, O(1) on average
+        private void StoreTour(Tour t)
+        {
+            if (_tours.ContainsKey(t.TourId))
+            {
+                ForgetTour(_tours.Get(t.TourId)); //the theme or language could have changed
+            }
+            _tours.Put(t.TourId, t);
+            _byTheme.Add(t.Theme, t);
+            _byLanguage.Add(t.Language, t);
+        }
+
+        //takes a tour out of the hash table and both indexes, O(1) on average
+        private void ForgetTour(Tour t)
+        {
+            _tours.Remove(t.TourId);
+            _byTheme.Remove(t.Theme, t.TourId);
+            _byLanguage.Remove(t.Language, t.TourId);
         }
 
         //O(1) on average, throws KeyNotFoundException if the tour is not there
@@ -106,7 +128,7 @@ namespace MuseumTourManagement.Core.DataStructures
             t.BookedCount = 0;
             t.Status = "Scheduled"; //new tours always start as scheduled
             t.TourId = _tourData.SaveTour(t); //database first
-            _tours.Put(t.TourId, t); //then the hash table
+            StoreTour(t); //then the hash table and the indexes
         }
 
         //t must be a new Tour object made by the form, not the one GetTour returned,
@@ -130,7 +152,7 @@ namespace MuseumTourManagement.Core.DataStructures
                 throw new KeyNotFoundException("Guide not found");
             }
             _tourData.UpdateTour(t);
-            _tours.Put(t.TourId, t); //Put replaces the old one
+            StoreTour(t); //takes the old one out and puts the new one in
         }
 
         public void CancelTour(int tourId, DateTime now)
@@ -150,15 +172,42 @@ namespace MuseumTourManagement.Core.DataStructures
 
         public void RemoveTour(int tourId)
         {
-            _tours.Get(tourId); //throws if it does not exist
+            Tour t = _tours.Get(tourId); //throws if it does not exist
             _tourData.DeleteTour(tourId); //throws if it still has bookings or stops
-            _tours.Remove(tourId); //only gets here if the delete worked
+            ForgetTour(t); //only gets here if the delete worked
         }
 
-        //O(n + k log k), goes through every tour then sorts the ones that matched
+        //picks the smallest list of tours the search has to check
+        //no theme or language picked means every tour, O(n)
+        private Tour[] ToursToCheck(string? theme, string? language)
+        {
+            bool hasTheme = !string.IsNullOrEmpty(theme);
+            bool hasLanguage = !string.IsNullOrEmpty(language);
+            if (hasTheme && hasLanguage)
+            {
+                //both picked so use the smaller group, the loop in FilterTours checks the other one
+                if (_byTheme.CountOf(theme!) <= _byLanguage.CountOf(language!))
+                {
+                    return _byTheme.GetTours(theme!);
+                }
+                return _byLanguage.GetTours(language!);
+            }
+            if (hasTheme)
+            {
+                return _byTheme.GetTours(theme!);
+            }
+            if (hasLanguage)
+            {
+                return _byLanguage.GetTours(language!);
+            }
+            return _tours.GetAllValues();
+        }
+
+        //O(g + k log k), goes through one group of g tours then sorts the k that matched
+        //g is every tour if no theme or language was picked
         public Tour[] FilterTours(DateTime? day, string? theme, string? language, bool stepFreeOnly, decimal? maxPrice, DateTime now)
         {
-            Tour[] all = _tours.GetAllValues();
+            Tour[] all = ToursToCheck(theme, language);
             Tour[] matches = new Tour[all.Length];
             int count = 0;
             for (int i = 0; i < all.Length; i++)
