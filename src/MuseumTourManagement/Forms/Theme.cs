@@ -101,6 +101,15 @@ namespace MuseumTourManagement.Forms
             if (pnl.Name.StartsWith("pnlHeader"))
             {
                 pnl.BackColor = DarkBrown;
+                //mirror writing behind the header, as Leonardo wrote in his notebooks
+                pnl.BackgroundImage = Properties.Resources.header_pattern;
+                pnl.BackgroundImageLayout = ImageLayout.None;
+                //a thin tan line along the bottom of the header
+                Panel line = new Panel();
+                line.Dock = DockStyle.Bottom;
+                line.Height = 3;
+                line.BackColor = Tan;
+                pnl.Controls.Add(line);
             }
             else if (pnl.Name.StartsWith("pnlCard"))
             {
@@ -114,11 +123,13 @@ namespace MuseumTourManagement.Forms
         {
             if (lbl.Name.StartsWith("lblHeading"))
             {
+                lbl.BackColor = Color.Transparent;
                 lbl.Font = new Font("Georgia", 20F);
                 lbl.ForeColor = Color.White;
             }
             else if (lbl.Name.StartsWith("lblSubheading"))
             {
+                lbl.BackColor = Color.Transparent;
                 lbl.ForeColor = Cream;
             }
             else if (lbl.Name.StartsWith("lblCardTitle"))
