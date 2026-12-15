@@ -320,4 +320,107 @@ public sealed class SimpleHashTableTests
         }
     }
 
+    //HT29: 12 tours in 16 buckets is the limit of 0.75, the 13th doubles the table
+    [TestMethod]
+    public void LoadFactor_ThirteenthTour_DropsAfterResize()
+    {
+        for (int i = 1; i <= 12; i++)
+        {
+            _table.Put(i, "Tour" + i);
+        }
+        Assert.AreEqual(0.75, _table.LoadFactor);
+        _table.Put(13, "Tour13");
+        Assert.AreEqual(13.0 / 32, _table.LoadFactor);
+    }
+
+    // HT30: IDs given out 1, 2, 3 by the database never share a bucket
+    [TestMethod]
+    public void LongestChain_TenThousandIdsInOrder_IsOne()
+    {
+        for (int i = 1; i <= 10000; i++)
+        {
+            _table.Put(i, "Tour" + i);
+        }
+        Assert.AreEqual(1, _table.LongestChain());
+    }
+
+    // HT31: IDs that all land in bucket 0 make one long chain (worst case)
+    [TestMethod]
+    public void LongestChain_AllInOneBucket_IsEveryTour()
+    {
+        for (int i = 1; i <= 10; i++)
+        {
+            _table.Put(i * 1024, "Tour" + i);
+        }
+        Assert.AreEqual(10, _table.LongestChain());
+    }
+
+    // HT32: 8 of 32 is exactly 25% so it stays, 7 is under so it halves to 16
+    [TestMethod]
+    public void Remove_UnderQuarterFull_CapacityHalves()
+    {
+        for (int i = 1; i <= 13; i++)
+        {
+            _table.Put(i, "Tour" + i);
+        }
+        for (int i = 13; i > 8; i--)
+        {
+            _table.Remove(i);
+        }
+        Assert.AreEqual(32, _table.Capacity);
+        _table.Remove(8);
+        Assert.AreEqual(16, _table.Capacity);
+        Assert.AreEqual(7, _table.Count);
+        for (int i = 1; i <= 7; i++)
+        {
+            Assert.AreEqual("Tour" + i, _table.Get(i));
+        }
+    }
+
+    // HT33: Removing everything never shrinks below the starting 16
+    [TestMethod]
+    public void Remove_EveryTour_CapacityBackToStart()
+    {
+        for (int i = 1; i <= 1000; i++)
+        {
+            _table.Put(i, "Tour" + i);
+        }
+        for (int i = 1; i <= 1000; i++)
+        {
+            Assert.IsTrue(_table.Remove(i));
+        }
+        Assert.AreEqual(0, _table.Count);
+        Assert.AreEqual(16, _table.Capacity);
+    }
+
+    // HT34: Text keys with the same letters in another order keep their own values
+    [TestMethod]
+    public void PutAndGet_TextKeys_EachFound()
+    {
+        var words = new SimpleHashTable<string, int>();
+        words.Put("Art", 1);
+        words.Put("Rat", 2);
+        words.Put("Tar", 3);
+        words.Put("", 4);
+        Assert.AreEqual(1, words.Get("Art"));
+        Assert.AreEqual(2, words.Get("Rat"));
+        Assert.AreEqual(3, words.Get("Tar"));
+        Assert.AreEqual(4, words.Get(""));
+        Assert.IsFalse(words.ContainsKey("art"));
+    }
+
+    // HT35: Long text goes past the int limit and is still found
+    [TestMethod]
+    public void PutAndGet_LongText_Found()
+    {
+        var words = new SimpleHashTable<string, int>();
+        for (int i = 1; i <= 1000; i++)
+        {
+            words.Put("Renaissance art and science " + i, i);
+        }
+        for (int i = 1; i <= 1000; i++)
+        {
+            Assert.AreEqual(i, words.Get("Renaissance art and science " + i));
+        }
+    }
 }
