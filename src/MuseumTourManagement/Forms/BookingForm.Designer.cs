@@ -50,35 +50,35 @@
             label2 = new Label();
             lblCardTitleSummary = new Label();
             pnlCardBooking = new Panel();
-            lblCardTitleBooking = new Label();
-            label1 = new Label();
-            cboTour = new ComboBox();
-            label4 = new Label();
-            txtVisitorName = new TextBox();
-            label5 = new Label();
-            txtVisitorEmail = new TextBox();
-            label6 = new Label();
-            label7 = new Label();
-            label8 = new Label();
-            lblAdultPrice = new Label();
-            nudAdults = new NumericUpDown();
-            label9 = new Label();
-            label10 = new Label();
-            lblChildPrice = new Label();
-            nudChildren = new NumericUpDown();
-            label11 = new Label();
-            lblStudentPrice = new Label();
-            nudStudents = new NumericUpDown();
-            label12 = new Label();
-            lblSeniorPrice = new Label();
             nudSeniors = new NumericUpDown();
+            lblSeniorPrice = new Label();
+            label12 = new Label();
+            nudStudents = new NumericUpDown();
+            lblStudentPrice = new Label();
+            label11 = new Label();
+            nudChildren = new NumericUpDown();
+            lblChildPrice = new Label();
+            label10 = new Label();
+            label9 = new Label();
+            nudAdults = new NumericUpDown();
+            lblAdultPrice = new Label();
+            label8 = new Label();
+            label7 = new Label();
+            label6 = new Label();
+            txtVisitorEmail = new TextBox();
+            label5 = new Label();
+            txtVisitorName = new TextBox();
+            label4 = new Label();
+            cboTour = new ComboBox();
+            label1 = new Label();
+            lblCardTitleBooking = new Label();
             pnlHeader.SuspendLayout();
             pnlCardSummary.SuspendLayout();
             pnlCardBooking.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)nudAdults).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudChildren).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudStudents).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudSeniors).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudStudents).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudChildren).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudAdults).BeginInit();
             SuspendLayout();
             // 
             // lblPlacesLeft
@@ -268,7 +268,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(15, 355);
+            label2.Location = new Point(15, 60);
             label2.Name = "label2";
             label2.Size = new Size(38, 20);
             label2.TabIndex = 1;
@@ -310,179 +310,14 @@
             pnlCardBooking.Location = new Point(20, 120);
             pnlCardBooking.Name = "pnlCardBooking";
             pnlCardBooking.Size = new Size(490, 440);
-            pnlCardBooking.TabIndex = 35;
+            pnlCardBooking.TabIndex = 0;
             // 
-            // lblCardTitleBooking
+            // nudSeniors
             // 
-            lblCardTitleBooking.AutoSize = true;
-            lblCardTitleBooking.Location = new Point(15, 12);
-            lblCardTitleBooking.Name = "lblCardTitleBooking";
-            lblCardTitleBooking.Size = new Size(86, 20);
-            lblCardTitleBooking.TabIndex = 0;
-            lblCardTitleBooking.Text = "Your details";
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(15, 60);
-            label1.Name = "label1";
-            label1.Size = new Size(38, 20);
-            label1.TabIndex = 2;
-            label1.Text = "Tour";
-            // 
-            // cboTour
-            // 
-            cboTour.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboTour.FormattingEnabled = true;
-            cboTour.Location = new Point(115, 57);
-            cboTour.Name = "cboTour";
-            cboTour.Size = new Size(355, 28);
-            cboTour.TabIndex = 3;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(15, 105);
-            label4.Name = "label4";
-            label4.Size = new Size(79, 20);
-            label4.TabIndex = 7;
-            label4.Text = "Your name";
-            // 
-            // txtVisitorName
-            // 
-            txtVisitorName.Location = new Point(115, 102);
-            txtVisitorName.MaxLength = 100;
-            txtVisitorName.Name = "txtVisitorName";
-            txtVisitorName.Size = new Size(355, 27);
-            txtVisitorName.TabIndex = 8;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(15, 148);
-            label5.Name = "label5";
-            label5.Size = new Size(79, 20);
-            label5.TabIndex = 9;
-            label5.Text = "Your email";
-            // 
-            // txtVisitorEmail
-            // 
-            txtVisitorEmail.Location = new Point(115, 145);
-            txtVisitorEmail.MaxLength = 100;
-            txtVisitorEmail.Name = "txtVisitorEmail";
-            txtVisitorEmail.Size = new Size(355, 27);
-            txtVisitorEmail.TabIndex = 10;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(15, 200);
-            label6.Name = "label6";
-            label6.Size = new Size(48, 20);
-            label6.TabIndex = 11;
-            label6.Text = "Ticket";
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(150, 200);
-            label7.Name = "label7";
-            label7.Size = new Size(76, 20);
-            label7.TabIndex = 12;
-            label7.Text = "Price each";
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Location = new Point(300, 200);
-            label8.Name = "label8";
-            label8.Size = new Size(80, 20);
-            label8.TabIndex = 13;
-            label8.Text = "How many";
-            // 
-            // lblAdultPrice
-            // 
-            lblAdultPrice.AutoSize = true;
-            lblAdultPrice.Location = new Point(150, 235);
-            lblAdultPrice.Name = "lblAdultPrice";
-            lblAdultPrice.Size = new Size(44, 20);
-            lblAdultPrice.TabIndex = 15;
-            lblAdultPrice.Text = "£0.00";
-            // 
-            // nudAdults
-            // 
-            nudAdults.Location = new Point(300, 232);
-            nudAdults.Name = "nudAdults";
-            nudAdults.Size = new Size(170, 27);
-            nudAdults.TabIndex = 17;
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Location = new Point(15, 235);
-            label9.Name = "label9";
-            label9.Size = new Size(45, 20);
-            label9.TabIndex = 18;
-            label9.Text = "Adult";
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Location = new Point(15, 275);
-            label10.Name = "label10";
-            label10.Size = new Size(43, 20);
-            label10.TabIndex = 19;
-            label10.Text = "Child";
-            // 
-            // lblChildPrice
-            // 
-            lblChildPrice.AutoSize = true;
-            lblChildPrice.Location = new Point(150, 275);
-            lblChildPrice.Name = "lblChildPrice";
-            lblChildPrice.Size = new Size(44, 20);
-            lblChildPrice.TabIndex = 20;
-            lblChildPrice.Text = "£0.00";
-            // 
-            // nudChildren
-            // 
-            nudChildren.Location = new Point(300, 272);
-            nudChildren.Name = "nudChildren";
-            nudChildren.Size = new Size(170, 27);
-            nudChildren.TabIndex = 21;
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Location = new Point(15, 315);
-            label11.Name = "label11";
-            label11.Size = new Size(60, 20);
-            label11.TabIndex = 22;
-            label11.Text = "Student";
-            // 
-            // lblStudentPrice
-            // 
-            lblStudentPrice.AutoSize = true;
-            lblStudentPrice.Location = new Point(150, 315);
-            lblStudentPrice.Name = "lblStudentPrice";
-            lblStudentPrice.Size = new Size(44, 20);
-            lblStudentPrice.TabIndex = 23;
-            lblStudentPrice.Text = "£0.00";
-            // 
-            // nudStudents
-            // 
-            nudStudents.Location = new Point(300, 312);
-            nudStudents.Name = "nudStudents";
-            nudStudents.Size = new Size(170, 27);
-            nudStudents.TabIndex = 24;
-            // 
-            // label12
-            // 
-            label12.AutoSize = true;
-            label12.Location = new Point(15, 355);
-            label12.Name = "label12";
-            label12.Size = new Size(51, 20);
-            label12.TabIndex = 25;
-            label12.Text = "Senior";
+            nudSeniors.Location = new Point(300, 352);
+            nudSeniors.Name = "nudSeniors";
+            nudSeniors.Size = new Size(170, 27);
+            nudSeniors.TabIndex = 27;
             // 
             // lblSeniorPrice
             // 
@@ -493,12 +328,178 @@
             lblSeniorPrice.TabIndex = 26;
             lblSeniorPrice.Text = "£0.00";
             // 
-            // nudSeniors
+            // label12
             // 
-            nudSeniors.Location = new Point(300, 352);
-            nudSeniors.Name = "nudSeniors";
-            nudSeniors.Size = new Size(170, 27);
-            nudSeniors.TabIndex = 27;
+            label12.AutoSize = true;
+            label12.Location = new Point(15, 355);
+            label12.Name = "label12";
+            label12.Size = new Size(51, 20);
+            label12.TabIndex = 25;
+            label12.Text = "Senior";
+            // 
+            // nudStudents
+            // 
+            nudStudents.Location = new Point(300, 312);
+            nudStudents.Name = "nudStudents";
+            nudStudents.Size = new Size(170, 27);
+            nudStudents.TabIndex = 24;
+            // 
+            // lblStudentPrice
+            // 
+            lblStudentPrice.AutoSize = true;
+            lblStudentPrice.Location = new Point(150, 315);
+            lblStudentPrice.Name = "lblStudentPrice";
+            lblStudentPrice.Size = new Size(44, 20);
+            lblStudentPrice.TabIndex = 23;
+            lblStudentPrice.Text = "£0.00";
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Location = new Point(15, 315);
+            label11.Name = "label11";
+            label11.Size = new Size(60, 20);
+            label11.TabIndex = 22;
+            label11.Text = "Student";
+            // 
+            // nudChildren
+            // 
+            nudChildren.Location = new Point(300, 272);
+            nudChildren.Name = "nudChildren";
+            nudChildren.Size = new Size(170, 27);
+            nudChildren.TabIndex = 21;
+            // 
+            // lblChildPrice
+            // 
+            lblChildPrice.AutoSize = true;
+            lblChildPrice.Location = new Point(150, 275);
+            lblChildPrice.Name = "lblChildPrice";
+            lblChildPrice.Size = new Size(44, 20);
+            lblChildPrice.TabIndex = 20;
+            lblChildPrice.Text = "£0.00";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new Point(15, 275);
+            label10.Name = "label10";
+            label10.Size = new Size(43, 20);
+            label10.TabIndex = 19;
+            label10.Text = "Child";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new Point(15, 235);
+            label9.Name = "label9";
+            label9.Size = new Size(45, 20);
+            label9.TabIndex = 18;
+            label9.Text = "Adult";
+            // 
+            // nudAdults
+            // 
+            nudAdults.Location = new Point(300, 232);
+            nudAdults.Name = "nudAdults";
+            nudAdults.Size = new Size(170, 27);
+            nudAdults.TabIndex = 17;
+            // 
+            // lblAdultPrice
+            // 
+            lblAdultPrice.AutoSize = true;
+            lblAdultPrice.Location = new Point(150, 235);
+            lblAdultPrice.Name = "lblAdultPrice";
+            lblAdultPrice.Size = new Size(44, 20);
+            lblAdultPrice.TabIndex = 15;
+            lblAdultPrice.Text = "£0.00";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(300, 200);
+            label8.Name = "label8";
+            label8.Size = new Size(80, 20);
+            label8.TabIndex = 13;
+            label8.Text = "How many";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(150, 200);
+            label7.Name = "label7";
+            label7.Size = new Size(76, 20);
+            label7.TabIndex = 12;
+            label7.Text = "Price each";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(15, 200);
+            label6.Name = "label6";
+            label6.Size = new Size(48, 20);
+            label6.TabIndex = 11;
+            label6.Text = "Ticket";
+            // 
+            // txtVisitorEmail
+            // 
+            txtVisitorEmail.Location = new Point(115, 145);
+            txtVisitorEmail.MaxLength = 100;
+            txtVisitorEmail.Name = "txtVisitorEmail";
+            txtVisitorEmail.Size = new Size(355, 27);
+            txtVisitorEmail.TabIndex = 10;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(15, 148);
+            label5.Name = "label5";
+            label5.Size = new Size(79, 20);
+            label5.TabIndex = 9;
+            label5.Text = "Your email";
+            // 
+            // txtVisitorName
+            // 
+            txtVisitorName.Location = new Point(115, 102);
+            txtVisitorName.MaxLength = 100;
+            txtVisitorName.Name = "txtVisitorName";
+            txtVisitorName.Size = new Size(355, 27);
+            txtVisitorName.TabIndex = 8;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(15, 105);
+            label4.Name = "label4";
+            label4.Size = new Size(79, 20);
+            label4.TabIndex = 7;
+            label4.Text = "Your name";
+            // 
+            // cboTour
+            // 
+            cboTour.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboTour.FormattingEnabled = true;
+            cboTour.Location = new Point(115, 57);
+            cboTour.Name = "cboTour";
+            cboTour.Size = new Size(355, 28);
+            cboTour.TabIndex = 3;
+            cboTour.SelectedIndexChanged += cboTour_SelectedIndexChanged_1;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(15, 60);
+            label1.Name = "label1";
+            label1.Size = new Size(38, 20);
+            label1.TabIndex = 2;
+            label1.Text = "Tour";
+            // 
+            // lblCardTitleBooking
+            // 
+            lblCardTitleBooking.AutoSize = true;
+            lblCardTitleBooking.Location = new Point(15, 12);
+            lblCardTitleBooking.Name = "lblCardTitleBooking";
+            lblCardTitleBooking.Size = new Size(86, 20);
+            lblCardTitleBooking.TabIndex = 0;
+            lblCardTitleBooking.Text = "Your details";
             // 
             // BookingForm
             // 
@@ -522,10 +523,10 @@
             pnlCardSummary.PerformLayout();
             pnlCardBooking.ResumeLayout(false);
             pnlCardBooking.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)nudAdults).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudChildren).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudStudents).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudSeniors).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudStudents).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudChildren).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudAdults).EndInit();
             ResumeLayout(false);
         }
 
