@@ -73,7 +73,7 @@ The main menu has a button for each part.
 - Choose a day, theme, language, highest price or step-free only, then click **Search**. **Clear** shows every upcoming tour again.
 - Click a tour to see its route, stop by stop.
 - Click **Book this tour** to book the selected tour.
-- Type a question in **Ask the Assistant** and click **Ask**, for example "Which tours are in French?". The assistant can find tours, show their details and work out prices. It cannot book or cancel.
+- Type a question under **Questions? Ask our virtual assistant** and click **Ask**, for example "Which tours are in French?". The assistant can find tours, show their details and work out prices. It cannot book or cancel.
 
 ### Book a tour
 
