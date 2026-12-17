@@ -12,6 +12,7 @@ namespace MuseumTourManagement.Forms
         private static readonly Color Tan = Color.FromArgb(200, 165, 111);
         private static readonly Color Grey = Color.FromArgb(214, 205, 190);
         private static readonly Color Red = Color.FromArgb(170, 49, 40);
+        private static readonly Color DarkBrown = Color.FromArgb(74, 46, 25);
 
         //colours the form and every control on it
         public static void Apply(Form form)
@@ -36,7 +37,21 @@ namespace MuseumTourManagement.Forms
                 else if (c is TabPage tab)
                 {
                     tab.UseVisualStyleBackColor = false;
-                    tab.BackColor = Cream;
+                    tab.BackColor = Color.White;
+                }
+                else if (c is Panel pnl)
+                {
+                    StylePanel(pnl);
+                }
+                else if (c is Label lbl)
+                {
+                    StyleLabel(lbl);
+                }
+                else if (c is TextBox txt && txt.ReadOnly && txt.Parent != null && txt.Parent.Name.StartsWith("pnlCard"))
+                {
+                    //a read-only box on a card looks like plain text
+                    txt.BorderStyle = BorderStyle.None;
+                    txt.BackColor = Color.White;
                 }
                 ApplyTo(c.Controls);
             }
@@ -47,7 +62,7 @@ namespace MuseumTourManagement.Forms
         {
             btn.FlatStyle = FlatStyle.Flat;
             btn.Font = new Font(btn.Font, FontStyle.Bold);
-            if (btn.Text == "Back" || btn.Text == "Clear" || btn.Text == "Cancel" || btn.Text == "Exit")
+            if (btn.Text == "Back" || btn.Text == "Clear" || btn.Text == "Cancel" || btn.Text == "Exit" || btn.Text == "Admin")
             {
                 btn.BackColor = Color.White;
                 btn.ForeColor = Brown;
@@ -78,6 +93,50 @@ namespace MuseumTourManagement.Forms
             dgv.AlternatingRowsDefaultCellStyle.BackColor = Cream;
             dgv.DefaultCellStyle.SelectionBackColor = Tan;
             dgv.DefaultCellStyle.SelectionForeColor = Color.Black;
+        }
+
+        //the brown band at the top and the white cards, picked by the start of their name
+        private static void StylePanel(Panel pnl)
+        {
+            if (pnl.Name.StartsWith("pnlHeader"))
+            {
+                pnl.BackColor = DarkBrown;
+                //mirror writing behind the header, as Leonardo wrote in his notebooks
+                pnl.BackgroundImage = Properties.Resources.header_pattern;
+                pnl.BackgroundImageLayout = ImageLayout.None;
+                //a thin tan line along the bottom of the header
+                Panel line = new Panel();
+                line.Dock = DockStyle.Bottom;
+                line.Height = 3;
+                line.BackColor = Tan;
+                pnl.Controls.Add(line);
+            }
+            else if (pnl.Name.StartsWith("pnlCard"))
+            {
+                pnl.BackColor = Color.White;
+                pnl.BorderStyle = BorderStyle.FixedSingle;
+            }
+        }
+
+        //serif titles for the header and the cards, a light colour for the line under the header title
+        private static void StyleLabel(Label lbl)
+        {
+            if (lbl.Name.StartsWith("lblHeading"))
+            {
+                lbl.BackColor = Color.Transparent;
+                lbl.Font = new Font("Georgia", 20F);
+                lbl.ForeColor = Color.White;
+            }
+            else if (lbl.Name.StartsWith("lblSubheading"))
+            {
+                lbl.BackColor = Color.Transparent;
+                lbl.ForeColor = Cream;
+            }
+            else if (lbl.Name.StartsWith("lblCardTitle"))
+            {
+                lbl.Font = new Font("Georgia", 14F);
+                lbl.ForeColor = DarkBrown;
+            }
         }
     }
 }

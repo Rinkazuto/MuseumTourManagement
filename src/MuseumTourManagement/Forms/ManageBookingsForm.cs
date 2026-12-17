@@ -23,6 +23,10 @@ namespace MuseumTourManagement.Forms
             btnBack.Click += btnBack_Click;
             btnFind.Click += btnFind_Click;
             btnCancelBooking.Click += btnCancelBooking_Click;
+            //the cursor starts in the booking ID box
+            ActiveControl = txtBookingId;
+            //a dash in every detail until a booking is found
+            ClearDetails();
         }
 
         //closes the form and goes back to the main menu
@@ -110,18 +114,18 @@ namespace MuseumTourManagement.Forms
             btnCancelBooking.Enabled = b.Status == "Confirmed";
         }
 
-        //empties the boxes before a new search
+        //shows a dash in every detail before a new search
         private void ClearDetails()
         {
             _booking = null;
-            txtVisitorName.Text = "";
-            txtEmail.Text = "";
-            txtTour.Text = "";
-            txtStartTime.Text = "";
-            txtAdultsChildren.Text = "";
-            txtStudentsSeniors.Text = "";
-            txtTotalPrice.Text = "";
-            txtStatus.Text = "";
+            txtVisitorName.Text = "-";
+            txtEmail.Text = "-";
+            txtTour.Text = "-";
+            txtStartTime.Text = "-";
+            txtAdultsChildren.Text = "-";
+            txtStudentsSeniors.Text = "-";
+            txtTotalPrice.Text = "-";
+            txtStatus.Text = "-";
             btnCancelBooking.Enabled = false;
         }
     }

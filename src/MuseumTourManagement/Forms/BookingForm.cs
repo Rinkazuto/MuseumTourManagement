@@ -63,7 +63,7 @@ namespace MuseumTourManagement.Forms
             return "\u00A3" + Math.Round(amount, 2, MidpointRounding.AwayFromZero).ToString("0.00", CultureInfo.InvariantCulture);
         }
 
-        //a different tour was chosen: show its places left and the price of each ticket type
+        //a different tour was chosen: show it in the summary, with its places left and the price of each ticket type
         private void cboTour_SelectedIndexChanged_1(object sender, EventArgs e)
         {
             Tour? tour = SelectedTour();
@@ -71,7 +71,9 @@ namespace MuseumTourManagement.Forms
             {
                 return;
             }
-
+            lblSumTour.Text = tour.Title;
+            lblSumDate.Text = tour.StartTime.ToString("ddd d MMMM yyyy", CultureInfo.InvariantCulture);
+            lblSumTime.Text = tour.StartTime.ToString("HH:mm", CultureInfo.InvariantCulture) + " (" + tour.DurationMinutes + " minutes)";
             lblPlacesLeft.Text = tour.PlacesLeft.ToString();
             lblAdultPrice.Text = Money(tour.Price);
             lblChildPrice.Text = Money(tour.Price * TourManager.ChildRate);
@@ -97,7 +99,7 @@ namespace MuseumTourManagement.Forms
 
             Booking b = BookingFromForm(tour);
             lblTotalPlaces.Text = b.TotalPlaces.ToString();
-            lblTotalPrice.Text = Money(_tourManager.CalculateTotalPrice(b, tour.Price));
+            lblCardTitleTotalPrice.Text = Money(_tourManager.CalculateTotalPrice(b, tour.Price));
         }
 
         //when the form opens: fill the dropdown with the tours that still have places
@@ -180,7 +182,7 @@ namespace MuseumTourManagement.Forms
             //saved: show the new booking ID so the visitor can note it, and lock the form
             lblBookingId.Text = b.BookingId.ToString();
             lblPlacesLeft.Text = tour.PlacesLeft.ToString();
-            lblTotalPrice.Text = Money(b.TotalPrice);
+            lblCardTitleTotalPrice.Text = Money(b.TotalPrice);
             LockForm();
 
             MessageBox.Show("Booking confirmed. Your booking ID is " + b.BookingId + ".", "Book a tour", MessageBoxButtons.OK, MessageBoxIcon.Information);

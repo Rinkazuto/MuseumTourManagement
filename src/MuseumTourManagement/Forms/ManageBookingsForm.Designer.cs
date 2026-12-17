@@ -31,7 +31,13 @@
             lblBookingId = new Label();
             txtBookingId = new TextBox();
             btnFind = new Button();
-            grpDetails = new GroupBox();
+            btnCancelBooking = new Button();
+            btnBack = new Button();
+            pnlHeader = new Panel();
+            lblSubheading = new Label();
+            lblHeading = new Label();
+            pnlCardFind = new Panel();
+            pnlCardDetails = new Panel();
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
@@ -48,89 +54,144 @@
             txtStudentsSeniors = new TextBox();
             txtTotalPrice = new TextBox();
             txtStatus = new TextBox();
-            btnCancelBooking = new Button();
-            btnBack = new Button();
-            grpDetails.SuspendLayout();
+            lblCardTitle = new Label();
+            pnlHeader.SuspendLayout();
+            pnlCardFind.SuspendLayout();
+            pnlCardDetails.SuspendLayout();
             SuspendLayout();
             // 
             // lblBookingId
             // 
             lblBookingId.AutoSize = true;
-            lblBookingId.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblBookingId.Location = new Point(12, 18);
+            lblBookingId.Font = new Font("Segoe UI", 9F);
+            lblBookingId.Location = new Point(15, 20);
             lblBookingId.Name = "lblBookingId";
-            lblBookingId.Size = new Size(101, 25);
+            lblBookingId.Size = new Size(83, 20);
             lblBookingId.TabIndex = 0;
             lblBookingId.Text = "Booking ID";
             // 
             // txtBookingId
             // 
-            txtBookingId.Location = new Point(119, 19);
+            txtBookingId.Location = new Point(125, 17);
             txtBookingId.MaxLength = 9;
             txtBookingId.Name = "txtBookingId";
             txtBookingId.PlaceholderText = "12";
-            txtBookingId.Size = new Size(125, 27);
+            txtBookingId.Size = new Size(300, 27);
             txtBookingId.TabIndex = 1;
             // 
             // btnFind
             // 
-            btnFind.Location = new Point(259, 18);
+            btnFind.Location = new Point(450, 16);
             btnFind.Name = "btnFind";
             btnFind.Size = new Size(94, 29);
             btnFind.TabIndex = 2;
             btnFind.Text = "Find";
             btnFind.UseVisualStyleBackColor = true;
             // 
-            // grpDetails
+            // btnCancelBooking
             // 
-            grpDetails.Controls.Add(txtStatus);
-            grpDetails.Controls.Add(txtTotalPrice);
-            grpDetails.Controls.Add(txtStudentsSeniors);
-            grpDetails.Controls.Add(txtAdultsChildren);
-            grpDetails.Controls.Add(txtStartTime);
-            grpDetails.Controls.Add(txtEmail);
-            grpDetails.Controls.Add(txtTour);
-            grpDetails.Controls.Add(txtVisitorName);
-            grpDetails.Controls.Add(label8);
-            grpDetails.Controls.Add(label7);
-            grpDetails.Controls.Add(label6);
-            grpDetails.Controls.Add(label5);
-            grpDetails.Controls.Add(label4);
-            grpDetails.Controls.Add(label3);
-            grpDetails.Controls.Add(label2);
-            grpDetails.Controls.Add(label1);
-            grpDetails.Location = new Point(21, 69);
-            grpDetails.Name = "grpDetails";
-            grpDetails.Size = new Size(580, 280);
-            grpDetails.TabIndex = 3;
-            grpDetails.TabStop = false;
-            grpDetails.Text = "Booking details";
-
+            btnCancelBooking.Enabled = false;
+            btnCancelBooking.Location = new Point(452, 490);
+            btnCancelBooking.Name = "btnCancelBooking";
+            btnCancelBooking.Size = new Size(150, 32);
+            btnCancelBooking.TabIndex = 4;
+            btnCancelBooking.Text = "Cancel booking";
+            btnCancelBooking.UseVisualStyleBackColor = true;
+            // 
+            // btnBack
+            // 
+            btnBack.Location = new Point(505, 25);
+            btnBack.Name = "btnBack";
+            btnBack.Size = new Size(94, 29);
+            btnBack.TabIndex = 5;
+            btnBack.Text = "Back";
+            btnBack.UseVisualStyleBackColor = true;
+            // 
+            // pnlHeader
+            // 
+            pnlHeader.Controls.Add(lblSubheading);
+            pnlHeader.Controls.Add(btnBack);
+            pnlHeader.Controls.Add(lblHeading);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(622, 80);
+            pnlHeader.TabIndex = 6;
+            // 
+            // lblSubheading
+            // 
+            lblSubheading.AutoSize = true;
+            lblSubheading.Location = new Point(22, 50);
+            lblSubheading.Name = "lblSubheading";
+            lblSubheading.Size = new Size(362, 20);
+            lblSubheading.TabIndex = 1;
+            lblSubheading.Text = "Enter your booking ID to view or cancel your booking";
+            // 
+            // lblHeading
+            // 
+            lblHeading.AutoSize = true;
+            lblHeading.Location = new Point(20, 10);
+            lblHeading.Name = "lblHeading";
+            lblHeading.Size = new Size(97, 20);
+            lblHeading.TabIndex = 0;
+            lblHeading.Text = "Your booking";
+            // 
+            // pnlCardFind
+            // 
+            pnlCardFind.Controls.Add(btnFind);
+            pnlCardFind.Controls.Add(txtBookingId);
+            pnlCardFind.Controls.Add(lblBookingId);
+            pnlCardFind.Location = new Point(20, 100);
+            pnlCardFind.Name = "pnlCardFind";
+            pnlCardFind.Size = new Size(582, 60);
+            pnlCardFind.TabIndex = 7;
+            // 
+            // pnlCardDetails
+            // 
+            pnlCardDetails.Controls.Add(label1);
+            pnlCardDetails.Controls.Add(label2);
+            pnlCardDetails.Controls.Add(label3);
+            pnlCardDetails.Controls.Add(label4);
+            pnlCardDetails.Controls.Add(label5);
+            pnlCardDetails.Controls.Add(label6);
+            pnlCardDetails.Controls.Add(label7);
+            pnlCardDetails.Controls.Add(label8);
+            pnlCardDetails.Controls.Add(txtVisitorName);
+            pnlCardDetails.Controls.Add(txtTour);
+            pnlCardDetails.Controls.Add(txtEmail);
+            pnlCardDetails.Controls.Add(txtStartTime);
+            pnlCardDetails.Controls.Add(txtAdultsChildren);
+            pnlCardDetails.Controls.Add(txtStudentsSeniors);
+            pnlCardDetails.Controls.Add(txtTotalPrice);
+            pnlCardDetails.Controls.Add(txtStatus);
+            pnlCardDetails.Controls.Add(lblCardTitle);
+            pnlCardDetails.Location = new Point(20, 175);
+            pnlCardDetails.Name = "pnlCardDetails";
+            pnlCardDetails.Size = new Size(582, 300);
+            pnlCardDetails.TabIndex = 8;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(17, 23);
+            label1.Location = new Point(20, 50);
             label1.Name = "label1";
-            label1.Size = new Size(95, 20);
+            label1.Size = new Size(49, 20);
             label1.TabIndex = 0;
-            label1.Text = "Visitor Name";
-
+            label1.Text = "Name";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(313, 23);
+            label2.Location = new Point(20, 80);
             label2.Name = "label2";
             label2.Size = new Size(46, 20);
             label2.TabIndex = 1;
             label2.Text = "Email";
-
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(17, 88);
+            label3.Location = new Point(20, 110);
             label3.Name = "label3";
             label3.Size = new Size(38, 20);
             label3.TabIndex = 2;
@@ -139,34 +200,34 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(313, 88);
+            label4.Location = new Point(20, 140);
             label4.Name = "label4";
-            label4.Size = new Size(74, 20);
+            label4.Size = new Size(46, 20);
             label4.TabIndex = 3;
-            label4.Text = "Start time";
+            label4.Text = "Starts";
             // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(17, 155);
+            label5.Location = new Point(20, 170);
             label5.Name = "label5";
-            label5.Size = new Size(120, 20);
+            label5.Size = new Size(118, 20);
             label5.TabIndex = 4;
-            label5.Text = "Adults / Children";
+            label5.Text = "Adults / children";
             // 
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(313, 155);
+            label6.Location = new Point(20, 200);
             label6.Name = "label6";
-            label6.Size = new Size(128, 20);
+            label6.Size = new Size(126, 20);
             label6.TabIndex = 5;
-            label6.Text = "Students / Seniors";
+            label6.Text = "Students / seniors";
             // 
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(17, 214);
+            label7.Location = new Point(20, 230);
             label7.Name = "label7";
             label7.Size = new Size(79, 20);
             label7.TabIndex = 6;
@@ -175,103 +236,92 @@
             // label8
             // 
             label8.AutoSize = true;
-            label8.Location = new Point(313, 214);
+            label8.Location = new Point(20, 260);
             label8.Name = "label8";
             label8.Size = new Size(49, 20);
             label8.TabIndex = 7;
             label8.Text = "Status";
-
             // 
             // txtVisitorName
             // 
-            txtVisitorName.Location = new Point(17, 46);
+            txtVisitorName.Location = new Point(180, 50);
             txtVisitorName.Name = "txtVisitorName";
             txtVisitorName.ReadOnly = true;
-            txtVisitorName.Size = new Size(250, 27);
+            txtVisitorName.Size = new Size(380, 27);
             txtVisitorName.TabIndex = 8;
             txtVisitorName.TabStop = false;
             // 
             // txtTour
             // 
-            txtTour.Location = new Point(17, 111);
+            txtTour.Location = new Point(180, 110);
             txtTour.Name = "txtTour";
             txtTour.ReadOnly = true;
-            txtTour.Size = new Size(250, 27);
+            txtTour.Size = new Size(380, 27);
             txtTour.TabIndex = 9;
             txtTour.TabStop = false;
             // 
             // txtEmail
             // 
-            txtEmail.Location = new Point(313, 46);
+            txtEmail.Location = new Point(180, 80);
             txtEmail.Name = "txtEmail";
             txtEmail.ReadOnly = true;
-            txtEmail.Size = new Size(250, 27);
+            txtEmail.Size = new Size(380, 27);
             txtEmail.TabIndex = 10;
             txtEmail.TabStop = false;
             // 
             // txtStartTime
             // 
-            txtStartTime.Location = new Point(313, 111);
+            txtStartTime.Location = new Point(180, 140);
             txtStartTime.Name = "txtStartTime";
             txtStartTime.ReadOnly = true;
-            txtStartTime.Size = new Size(250, 27);
+            txtStartTime.Size = new Size(380, 27);
             txtStartTime.TabIndex = 11;
             txtStartTime.TabStop = false;
             // 
             // txtAdultsChildren
             // 
-            txtAdultsChildren.Location = new Point(17, 178);
+            txtAdultsChildren.Location = new Point(180, 170);
             txtAdultsChildren.Name = "txtAdultsChildren";
             txtAdultsChildren.ReadOnly = true;
-            txtAdultsChildren.Size = new Size(250, 27);
+            txtAdultsChildren.Size = new Size(380, 27);
             txtAdultsChildren.TabIndex = 12;
             txtAdultsChildren.TabStop = false;
             // 
             // txtStudentsSeniors
             // 
-            txtStudentsSeniors.Location = new Point(313, 178);
+            txtStudentsSeniors.Location = new Point(180, 200);
             txtStudentsSeniors.Name = "txtStudentsSeniors";
             txtStudentsSeniors.ReadOnly = true;
-            txtStudentsSeniors.Size = new Size(250, 27);
+            txtStudentsSeniors.Size = new Size(380, 27);
             txtStudentsSeniors.TabIndex = 13;
             txtStudentsSeniors.TabStop = false;
             // 
             // txtTotalPrice
             // 
-            txtTotalPrice.Location = new Point(17, 237);
+            txtTotalPrice.Location = new Point(180, 230);
             txtTotalPrice.Name = "txtTotalPrice";
             txtTotalPrice.ReadOnly = true;
-            txtTotalPrice.Size = new Size(250, 27);
+            txtTotalPrice.Size = new Size(380, 27);
             txtTotalPrice.TabIndex = 14;
             txtTotalPrice.TabStop = false;
             // 
             // txtStatus
             // 
-            txtStatus.Location = new Point(313, 237);
+            txtStatus.Location = new Point(180, 260);
             txtStatus.Name = "txtStatus";
             txtStatus.ReadOnly = true;
-            txtStatus.Size = new Size(250, 27);
+            txtStatus.Size = new Size(380, 27);
             txtStatus.TabIndex = 15;
             txtStatus.TabStop = false;
             // 
-            // btnCancelBooking
+            // lblCardTitle
             // 
-            btnCancelBooking.Enabled = false;
-            btnCancelBooking.Location = new Point(362, 367);
-            btnCancelBooking.Name = "btnCancelBooking";
-            btnCancelBooking.Size = new Size(130, 29);
-            btnCancelBooking.TabIndex = 4;
-            btnCancelBooking.Text = "Cancel booking";
-            btnCancelBooking.UseVisualStyleBackColor = true;
-            // 
-            // btnBack
-            // 
-            btnBack.Location = new Point(507, 367);
-            btnBack.Name = "btnBack";
-            btnBack.Size = new Size(94, 29);
-            btnBack.TabIndex = 5;
-            btnBack.Text = "Back";
-            btnBack.UseVisualStyleBackColor = true;
+            lblCardTitle.AutoSize = true;
+            lblCardTitle.Location = new Point(15, 10);
+            lblCardTitle.Name = "lblCardTitle";
+            lblCardTitle.Size = new Size(112, 20);
+            lblCardTitle.TabIndex = 0;
+            lblCardTitle.Text = "Booking details";
             // 
             // ManageBookingsForm
             // 
@@ -279,23 +329,24 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnBack;
-            ClientSize = new Size(622, 423);
-            Controls.Add(btnBack);
+            ClientSize = new Size(622, 543);
+            Controls.Add(pnlCardDetails);
+            Controls.Add(pnlCardFind);
+            Controls.Add(pnlHeader);
             Controls.Add(btnCancelBooking);
-            Controls.Add(grpDetails);
-            Controls.Add(btnFind);
-            Controls.Add(txtBookingId);
-            Controls.Add(lblBookingId);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "ManageBookingsForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Manage bookings";
-            grpDetails.ResumeLayout(false);
-            grpDetails.PerformLayout();
+            pnlHeader.ResumeLayout(false);
+            pnlHeader.PerformLayout();
+            pnlCardFind.ResumeLayout(false);
+            pnlCardFind.PerformLayout();
+            pnlCardDetails.ResumeLayout(false);
+            pnlCardDetails.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -303,15 +354,13 @@
         private Label lblBookingId;
         private TextBox txtBookingId;
         private Button btnFind;
-        private GroupBox grpDetails;
-        private Label label8;
-        private Label label7;
-        private Label label6;
-        private Label label5;
-        private Label label4;
-        private Label label3;
-        private Label label2;
-        private Label label1;
+        private Button btnCancelBooking;
+        private Button btnBack;
+        private Panel pnlHeader;
+        private Label lblHeading;
+        private Label lblSubheading;
+        private Panel pnlCardFind;
+        private Panel pnlCardDetails;
         private TextBox txtStatus;
         private TextBox txtTotalPrice;
         private TextBox txtStudentsSeniors;
@@ -320,7 +369,14 @@
         private TextBox txtEmail;
         private TextBox txtTour;
         private TextBox txtVisitorName;
-        private Button btnCancelBooking;
-        private Button btnBack;
+        private Label label8;
+        private Label label7;
+        private Label label6;
+        private Label label5;
+        private Label label4;
+        private Label label3;
+        private Label label2;
+        private Label label1;
+        private Label lblCardTitle;
     }
 }
