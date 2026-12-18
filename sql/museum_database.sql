@@ -418,6 +418,7 @@ GO
 -- ============================================================
 
 -- The exhibit research is in docs/research/.
+-- The sample data rows below were made with AI help, based on our Da Vinci research, and checked by the team
 
 -- All the inserts run as ONE transaction: either every row is added,
 -- or none is. If this part is run a second time, the Guide insert
