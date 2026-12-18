@@ -615,9 +615,12 @@ public sealed class TourManagerTests
     public void FilterTours_ThemeAndLanguage_OnlyMatches()
     {
         SeedTour(1, 0, "Scheduled");
-        Tour t2 = SeedTour(2, 0, "Scheduled");
+        SeedTour(2, 0, "Scheduled");
+        Tour t2 = MakeValidTour();
+        t2.TourId = 2;
         t2.Theme = "Science";
         t2.Language = "Italian";
+        _manager.UpdateTour(t2, Now);
         Tour[] byTheme = _manager.FilterTours(null, "Science", null, false, null, Now);
         Assert.HasCount(1, byTheme);
         Assert.AreEqual(2, byTheme[0].TourId);
@@ -693,7 +696,34 @@ public sealed class TourManagerTests
         Assert.HasCount(1, result);
         Assert.AreEqual(1, result[0].TourId);
     }
-    
+
+    // FT10: After a tour's theme and language change, only the new ones find it
+    [TestMethod]
+    public void FilterTours_AfterThemeChange_FoundUnderNewThemeOnly()
+    {
+        SeedTour(1, 0, "Scheduled");
+        Tour edit = MakeValidTour();
+        edit.TourId = 1;
+        edit.Theme = "Science";
+        edit.Language = "French";
+        _manager.UpdateTour(edit, Now);
+        Assert.HasCount(0, _manager.FilterTours(null, "Renaissance", null, false, null, Now));
+        Assert.HasCount(0, _manager.FilterTours(null, null, "English", false, null, Now));
+        Assert.HasCount(1, _manager.FilterTours(null, "Science", "French", false, null, Now));
+    }
+
+    // FT11: A new tour is found by its theme, and gone after it is removed
+    [TestMethod]
+    public void FilterTours_AfterAddAndRemove_IndexMatches()
+    {
+        Tour tour = MakeValidTour();
+        _manager.AddTour(tour, Now);
+        Assert.HasCount(1, _manager.FilterTours(null, "Renaissance", null, false, null, Now));
+        _manager.RemoveTour(tour.TourId);
+        Assert.HasCount(0, _manager.FilterTours(null, "Renaissance", null, false, null, Now));
+        Assert.HasCount(0, _manager.FilterTours(null, null, "English", false, null, Now));
+    }
+
     // CP01: CalculateTotalPrice applies the discounts and rounds the total once, halves up
     [TestMethod]
     [DataRow(1, 0, 0, 0, "10.25")]
@@ -1005,6 +1035,37 @@ public sealed class TourManagerTests
         SeedBooking(1, 1, 2, "Confirmed");
         _manager.CancelBooking(1, Now);
         Assert.AreEqual(1, _bookingData.CancelCalls);
+    }
+    
+    // GB01: A stored booking is found by its ID
+    [TestMethod]
+    public void GetBooking_StoredBooking_ReturnsIt()
+    {
+        SeedBooking(5, 1, 2, "Confirmed");
+        Booking found = _manager.GetBooking(5);
+        Assert.AreEqual(5, found.BookingId);
+        Assert.AreEqual(1, found.TourId);
+        Assert.AreEqual(2, found.Adults);
+    }
+
+    // GB02: An ID that isn't stored is refused
+    [TestMethod]
+    [DataRow(99)]
+    [DataRow(0)]
+    public void GetBooking_MissingId_ThrowsKeyNotFoundException(int bookingId)
+    {
+        SeedBooking(1, 1, 2, "Confirmed");
+        KeyNotFoundException ex = Assert.ThrowsExactly<KeyNotFoundException>(() => _manager.GetBooking(bookingId));
+        Assert.AreEqual("Booking not found", ex.Message);
+    }
+    
+    // GB03: A cancelled booking is still returned
+    [TestMethod]
+    public void GetBooking_CancelledBooking_StillReturned()
+    {
+        SeedBooking(3, 1, 2, "Cancelled");
+        Booking found = _manager.GetBooking(3);
+        Assert.AreEqual("Cancelled", found.Status);
     }
 }
 
