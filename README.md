@@ -19,6 +19,8 @@ On GitHub click **Code**, then **Download ZIP**, and extract it. You can also cl
 
 One file makes the whole database: [sql/museum_database.sql](sql/museum_database.sql). It creates the tables, the stored procedures and the sample data.
 
+The sample data rows were made with AI help, based on our Da Vinci research, and checked by the team.
+
 1. Open Visual Studio and click **View**, then **SQL Server Object Explorer**.
 2. Open **SQL Server**, right-click **(localdb)\MSSQLLocalDB** and click **New Query**.
 3. Copy everything from `sql/museum_database.sql` into the query window.
